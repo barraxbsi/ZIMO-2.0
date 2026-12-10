@@ -1,0 +1,1912 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ZIMO - Sistema de Ponto & Banco de Horas</title>
+  <style>
+    :root {
+      --primary: #1e40af;
+      --bg: #f3f4f6;
+      --card: #ffffff;
+      --text: #1f2937;
+      --green: #15803d;
+      --red: #b91c1c;
+      --orange: #d97706;
+    }
+
+    * {
+      box-sizing: border-box;
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    }
+
+    body {
+      background: var(--bg);
+      color: var(--text);
+      margin: 0;
+      padding: 0;
+    }
+
+    .container {
+      max-width: 1100px;
+      margin: 30px auto;
+      padding: 20px;
+    }
+
+    .card {
+      background: var(--card);
+      border-radius: 10px;
+      padding: 25px;
+      box-shadow: 0 4px 6px rgba(0, 0, 0, 0.05);
+      margin-bottom: 20px;
+    }
+
+    h1,
+    h2,
+    h3 {
+      margin-top: 0;
+      color: var(--primary);
+    }
+
+    #login-screen {
+      max-width: 400px;
+      margin: 60px auto;
+    }
+
+    .logo-box {
+      text-align: center;
+      margin-bottom: 20px;
+      padding-bottom: 15px;
+      border-bottom: 1px solid #f3f4f6;
+    }
+
+    .logo-subtitle {
+      font-size: 12px;
+      color: #6b7280;
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+      margin-top: 4px;
+      font-weight: 600;
+    }
+
+    input,
+    select {
+      width: 100%;
+      padding: 12px;
+      margin: 8px 0 16px;
+      border: 1px solid #d1d5db;
+      border-radius: 6px;
+      font-size: 16px;
+    }
+
+    button {
+      background: var(--primary);
+      color: white;
+      border: none;
+      padding: 12px 18px;
+      border-radius: 6px;
+      cursor: pointer;
+      font-weight: 600;
+      font-size: 14px;
+    }
+
+    button:hover {
+      opacity: 0.9;
+    }
+
+    button.btn-sec {
+      background: #4b5563;
+    }
+
+    button.btn-green {
+      background: var(--green);
+    }
+
+    button.btn-orange {
+      background: var(--orange);
+    }
+
+    button.btn-red {
+      background: var(--red);
+    }
+
+    button.btn-blue {
+      background: #0284c7;
+    }
+
+    button:disabled {
+      background: #9ca3af;
+      cursor: not-allowed;
+    }
+
+    .topbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      background: var(--primary);
+      color: white;
+      padding: 15px 30px;
+    }
+
+    .topbar h2 {
+      color: white;
+      margin: 0;
+      font-size: 18px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .clock-box {
+      text-align: center;
+      padding: 20px;
+      background: #eff6ff;
+      border-radius: 8px;
+      margin-bottom: 20px;
+    }
+
+    .clock-time {
+      font-size: 42px;
+      font-weight: bold;
+      color: var(--primary);
+    }
+
+    .ponto-buttons {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+      gap: 12px;
+      margin-top: 15px;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 15px;
+      font-size: 14px;
+    }
+
+    th,
+    td {
+      border-bottom: 1px solid #e5e7eb;
+      padding: 12px 10px;
+      text-align: left;
+    }
+
+    th {
+      background: #f9fafb;
+      font-weight: 600;
+    }
+
+    .saldo-pos {
+      color: var(--green);
+      font-weight: bold;
+    }
+
+    .saldo-neg {
+      color: var(--red);
+      font-weight: bold;
+    }
+
+    .badge-feriado-tbl {
+      display: inline-block;
+      background: #fee2e2;
+      color: var(--red);
+      font-size: 11px;
+      font-weight: 700;
+      padding: 2px 6px;
+      border-radius: 4px;
+      margin-top: 3px;
+    }
+
+    .badge-alerta-gps {
+      display: inline-block;
+      background: #fef3c7;
+      color: #b45309;
+      border: 1px solid #f59e0b;
+      font-size: 11px;
+      font-weight: 700;
+      padding: 2px 6px;
+      border-radius: 4px;
+      margin-top: 4px;
+    }
+
+    .summary-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 15px;
+      margin-bottom: 20px;
+    }
+
+    .summary-item {
+      background: #f8fafc;
+      border-left: 4px solid var(--primary);
+      padding: 15px;
+      border-radius: 6px;
+    }
+
+    .calendar-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 15px;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .calendar-grid {
+      display: grid;
+      grid-template-columns: repeat(7, 1fr);
+      gap: 6px;
+      text-align: center;
+    }
+
+    .calendar-day-name {
+      font-weight: bold;
+      color: #4b5563;
+      padding: 8px;
+      font-size: 13px;
+      background: #f9fafb;
+      border-radius: 4px;
+    }
+
+    .calendar-day {
+      background: #f9fafb;
+      border: 1px solid #e5e7eb;
+      border-radius: 6px;
+      min-height: 92px;
+      padding: 6px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      font-size: 12px;
+      transition: 0.2s;
+    }
+
+    .calendar-day.empty {
+      background: transparent;
+      border: none;
+    }
+
+    .calendar-day.dia-vermelho {
+      background: #fef2f2;
+      border: 1.5px solid #f87171;
+    }
+
+    .calendar-day.tem-registro {
+      cursor: pointer;
+    }
+
+    .calendar-day.tem-registro:hover {
+      border-color: var(--primary);
+      background: #eff6ff;
+    }
+
+    .calendar-day .day-num {
+      font-weight: bold;
+      color: #1f2937;
+      font-size: 13px;
+    }
+
+    .calendar-day.dia-vermelho .day-num {
+      color: var(--red);
+    }
+
+    .cal-badge {
+      font-size: 10px;
+      padding: 2px 4px;
+      border-radius: 3px;
+      color: white;
+      margin-top: 2px;
+      line-height: 1.2;
+      word-break: break-word;
+    }
+
+    .cal-badge.ok {
+      background: var(--green);
+    }
+
+    .cal-badge.pendente {
+      background: var(--orange);
+    }
+
+    .cal-badge.falta {
+      background: var(--red);
+    }
+
+    .cal-badge.feriado {
+      background: #dc2626;
+      font-weight: bold;
+    }
+
+    .cal-badge.folga {
+      background: #9ca3af;
+    }
+
+    .hidden {
+      display: none !important;
+    }
+
+    .modal {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: rgba(0, 0, 0, 0.6);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      z-index: 1000;
+    }
+
+    .modal-content {
+      background: white;
+      padding: 25px;
+      border-radius: 10px;
+      width: 440px;
+      max-width: 95%;
+      max-height: 90vh;
+      overflow-y: auto;
+    }
+
+    .camera-box {
+      position: relative;
+      width: 100%;
+      background: #111827;
+      border-radius: 8px;
+      overflow: hidden;
+      margin: 12px 0;
+      aspect-ratio: 4 / 3;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .camera-box video {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transform: scaleX(-1);
+    }
+
+    .gps-status-bar {
+      background: #f3f4f6;
+      padding: 10px;
+      border-radius: 6px;
+      font-size: 12px;
+      color: #374151;
+      margin-bottom: 12px;
+      border-left: 4px solid #0284c7;
+    }
+
+    .auditoria-foto-card {
+      border: 1px solid #e5e7eb;
+      border-radius: 8px;
+      padding: 12px;
+      margin-bottom: 12px;
+      background: #f9fafb;
+    }
+
+    .auditoria-foto-card img {
+      width: 100%;
+      max-height: 220px;
+      object-fit: cover;
+      border-radius: 6px;
+      margin-top: 8px;
+    }
+  </style>
+
+  <!-- SDKs do Firebase (Firestore + Storage) -->
+  <script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-app.js";
+    import { getFirestore, collection, getDocs, setDoc, doc, updateDoc, getDoc, deleteDoc } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-firestore.js";
+    import { getStorage, ref, uploadString, getDownloadURL } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-storage.js";
+
+    const firebaseConfig = {
+      apiKey: "AIzaSyC9Zn8vV_7amY-ujcQahoEpmE0AHhTVmi0",
+      authDomain: "sistemapontos-2c29c.firebaseapp.com",
+      projectId: "sistemapontos-2c29c",
+      storageBucket: "sistemapontos-2c29c.firebasestorage.app",
+      messagingSenderId: "428187829009",
+      appId: "1:428187829009:web:32f1b653a512d7460d02b0",
+      measurementId: "G-NVJ2WDR4CC"
+    };
+
+    const app = initializeApp(firebaseConfig);
+    const db = getFirestore(app);
+    const storage = getStorage(app);
+
+    window.db = db;
+    window.collection = collection;
+    window.getDocs = getDocs;
+    window.setDoc = setDoc;
+    window.doc = doc;
+    window.updateDoc = updateDoc;
+    window.getDoc = getDoc;
+    window.deleteDoc = deleteDoc;
+
+    window.storage = storage;
+    window.storageRef = ref;
+    window.uploadString = uploadString;
+    window.getDownloadURL = getDownloadURL;
+
+    window.inicializarSistemaZimo();
+  </script>
+</head>
+
+<body>
+
+  <!-- MODAL DE CÂMERA & LOCALIZAÇÃO PARA BATER PONTO -->
+  <div id="camera-modal" class="modal hidden">
+    <div class="modal-content" style="text-align: center;">
+      <h3 id="camera-modal-titulo" style="margin-bottom: 4px;">📸 Confirmação de Ponto</h3>
+      <p style="font-size: 13px; color: #4b5563; margin-top: 0;">Enquadre seu rosto na câmera para confirmar sua presença:</p>
+
+      <div class="camera-box">
+        <video id="camera-video" autoplay playsinline></video>
+      </div>
+
+      <div id="gps-status-box" class="gps-status-bar" style="text-align: left;">
+        📍 Buscando sua localização GPS...
+      </div>
+
+      <div style="display: flex; gap: 10px; justify-content: center; margin-top: 10px;">
+        <button class="btn-sec" onclick="fecharModalCamera()">Cancelar</button>
+        <button id="btn-confirmar-selfie" class="btn-green" onclick="confirmarPontoComSelfie()" disabled>
+          ⏳ Aguardando Câmera/GPS...
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL DE AUDITORIA DE FOTOS E LOCALIZAÇÃO (ADM) -->
+  <div id="auditoria-modal" class="modal hidden">
+    <div class="modal-content">
+      <h3>🕵️ Auditoria de Ponto (Selfie & GPS)</h3>
+      <p id="auditoria-subtitulo" style="font-size: 13px; color: #4b5563;"></p>
+      <div id="auditoria-lista"></div>
+      <div style="display: flex; justify-content: flex-end; margin-top: 15px;">
+        <button class="btn-sec" onclick="fecharModalAuditoria()">Fechar</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL FERIADO GERAL / MUNICIPAL -->
+  <div id="feriado-modal" class="modal hidden">
+    <div class="modal-content">
+      <h3>🎉 Lançar ou Remover Feriado</h3>
+      <p style="font-size: 13px; color: #4b5563;">Gerencie feriados por data e filial:</p>
+
+      <label>Data do Feriado:</label>
+      <input type="date" id="feriado-data">
+
+      <label>Unidade / Filial Afetada:</label>
+      <select id="feriado-filial">
+        <option value="todas">Todas as Filiais (Geral)</option>
+        <option value="belem">Belém (Matriz)</option>
+        <option value="paragominas">Paragominas (Filial)</option>
+        <option value="maraba">Marabá (Filial)</option>
+      </select>
+
+      <label>Nome do Feriado / Motivo (Apenas para aplicar):</label>
+      <input type="text" id="feriado-nome" placeholder="Ex: Aniversário da Cidade">
+
+      <div style="display: flex; gap: 8px; justify-content: flex-end; margin-top: 15px; flex-wrap: wrap;">
+        <button class="btn-sec" onclick="fecharModalFeriado()">Cancelar</button>
+        <button class="btn-red" onclick="removerFeriadoFirebase()">❌ Remover Feriado</button>
+        <button class="btn-blue" onclick="salvarFeriadoGeralFirebase()">Aplicar Feriado</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- TELA DE LOGIN -->
+  <div id="login-screen" class="card">
+    <div class="logo-box">
+      <svg width="210" height="64" viewBox="0 0 210 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <defs>
+          <linearGradient id="zimoGrad" x1="0" y1="0" x2="56" y2="56" gradientUnits="userSpaceOnUse">
+            <stop offset="0%" stop-color="#1e40af" />
+            <stop offset="100%" stop-color="#0284c7" />
+          </linearGradient>
+        </defs>
+        <rect x="4" y="4" width="56" height="56" rx="14" fill="url(#zimoGrad)" />
+        <circle cx="32" cy="32" r="18" stroke="rgba(255,255,255,0.25)" stroke-width="2.5" />
+        <path d="M22 22H42L22 42H42" stroke="#ffffff" stroke-width="4.2" stroke-linecap="round"
+          stroke-linejoin="round" />
+        <circle cx="42" cy="22" r="2.8" fill="#38bdf8" />
+        <text x="72" y="42" fill="#1e3a8a" font-family="'Segoe UI', Tahoma, Geneva, Verdana, sans-serif"
+          font-weight="900" font-size="34" letter-spacing="3">ZIMO</text>
+      </svg>
+      <div class="logo-subtitle">Controle de Ponto &amp; Horas</div>
+    </div>
+
+    <h3 style="text-align: center; margin-bottom: 6px; font-size: 18px;">Acesso ao Sistema</h3>
+    <p style="font-size: 13px; color: #6b7280; text-align: center; margin-top: 0;">Digite seu ID e sua senha:</p>
+
+    <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 2px;">
+      <label style="margin: 0;">ID de Acesso:</label>
+      <span id="login-nome-detectado" style="font-size: 13px; font-weight: bold; color: var(--primary);"></span>
+    </div>
+    <input type="text" id="login-id" placeholder="Digite seu ID" pattern="[0-9]*" inputmode="numeric"
+      oninput="verificarIdEmTempoReal()">
+
+    <label>Senha:</label>
+    <input type="password" id="login-senha" placeholder="Digite sua senha">
+
+    <button style="width: 100%; margin-top: 10px;" onclick="fazerLoginPorId()">Entrar no ZIMO</button>
+  </div>
+
+  <!-- SISTEMA PRINCIPAL -->
+  <div id="app-screen" class="hidden">
+    <div class="topbar">
+      <h2 id="user-greeting">
+        <svg width="26" height="26" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <rect x="4" y="4" width="56" height="56" rx="14" fill="#ffffff" fill-opacity="0.15" />
+          <path d="M22 22H42L22 42H42" stroke="#ffffff" stroke-width="5" stroke-linecap="round"
+            stroke-linejoin="round" />
+        </svg>
+        <span id="user-greeting-text">ZIMO - Usuário</span>
+      </h2>
+      <button class="btn-sec" onclick="sair()">Sair</button>
+    </div>
+
+    <div class="container">
+      <!-- PAINEL DE REGISTRO E HISTÓRICO DO COLABORADOR -->
+      <div id="colaborador-panel" class="card">
+        <h3>Registrar Meu Ponto Hoje (<span id="today-date"></span>)</h3>
+        <div class="clock-box">
+          <div class="clock-time" id="live-clock">00:00:00</div>
+          <p style="font-size: 12px; color: #6b7280; margin-top: 5px;">* Ao clicar para registrar, sua câmera e GPS serão solicitados para validação.</p>
+          <div class="ponto-buttons">
+            <button id="btn-entrada" class="btn-green" onclick="abrirModalCameraPonto('entrada')">1. Registrar Entrada</button>
+            <button id="btn-pausa" class="btn-orange" onclick="abrirModalCameraPonto('pausa_inicio')">2. Iniciar Pausa</button>
+            <button id="btn-retorno" class="btn-orange" onclick="abrirModalCameraPonto('pausa_retorno')">3. Retorno da Pausa</button>
+            <button id="btn-saida" class="btn-red" onclick="abrirModalCameraPonto('saida')">4. Registrar Saída</button>
+          </div>
+        </div>
+        <div id="meu-resumo-hoje"></div>
+
+        <div style="margin-top: 30px;">
+          <h4>📋 Meu Histórico de Registros (Todos os Dias)</h4>
+          <div style="overflow-x: auto;">
+            <table>
+              <thead>
+                <tr>
+                  <th>Data</th>
+                  <th>Entrada</th>
+                  <th>Início Pausa</th>
+                  <th>Retorno Pausa</th>
+                  <th>Saída</th>
+                  <th>Trabalhado</th>
+                  <th>Saldo Dia</th>
+                </tr>
+              </thead>
+              <tbody id="meu-historico-body"></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+
+      <!-- PAINEL ADMINISTRATIVO & GESTÃO (ADMIN / PATROA) -->
+      <div id="admin-panel" class="card hidden">
+        <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px;">
+          <h3>ZIMO - Painel & Banco de Horas (Seg-Sex: 08h | Sáb: 04h | Feriados: 00h)</h3>
+          <div style="display: flex; gap: 8px; flex-wrap: wrap;">
+            <button id="btn-novo-funcionario" class="btn-blue" onclick="abrirModalNovoFuncionario()">👤 Cadastrar
+              Funcionário</button>
+            <button id="btn-feriado-geral" class="btn-sec" onclick="abrirModalFeriadoGeral()">🎉 Lançar Feriado
+              Geral</button>
+            <button class="btn-green" onclick="exportarCSV()">📥 Baixar Relatório (CSV)</button>
+          </div>
+        </div>
+
+        <div style="margin-top: 15px; display: flex; gap: 15px; flex-wrap: wrap;">
+          <div style="flex: 1; min-width: 220px;">
+            <label>Filtrar por Filial (Unidade):</label>
+            <select id="filter-filial" onchange="atualizarFiltroColaboradores(); renderizarAdmin();">
+              <option value="todas">Todas as Filiais</option>
+              <option value="belem">Belém (Matriz)</option>
+              <option value="paragominas">Paragominas (Filial)</option>
+              <option value="maraba">Marabá (Filial)</option>
+            </select>
+          </div>
+          <div style="flex: 1; min-width: 220px;">
+            <label>Filtrar por Colaborador:</label>
+            <select id="filter-user" onchange="renderizarAdmin()">
+              <option value="todos">Todos da Filial Selecionada</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="summary-grid" id="admin-summary"></div>
+
+        <!-- SEÇÃO DO CALENDÁRIO MENSAL -->
+        <div class="card" style="background: #fdfdfd; border: 1px solid #e5e7eb; margin-top: 25px;">
+          <div class="calendar-header">
+            <div>
+              <h3 id="cal-titulo" style="margin-bottom: 4px;">📅 Calendário de Frequência & Feriados do Brasil</h3>
+              <span id="cal-aviso-edicao" style="font-size: 12px; color: #b91c1c; font-weight: 600;">🔴 Clique em
+                qualquer dia com registro para editá-lo diretamente</span>
+            </div>
+            <div style="display: flex; gap: 10px; flex-wrap: wrap;">
+              <select id="cal-mes" onchange="renderizarCalendario()" style="margin: 0; padding: 6px;">
+                <option value="0">Janeiro</option>
+                <option value="1">Fevereiro</option>
+                <option value="2">Março</option>
+                <option value="3">Abril</option>
+                <option value="4">Maio</option>
+                <option value="5">Junho</option>
+                <option value="6">Julho</option>
+                <option value="7">Agosto</option>
+                <option value="8">Setembro</option>
+                <option value="9">Outubro</option>
+                <option value="10" selected>Novembro</option>
+                <option value="11">Dezembro</option>
+              </select>
+              <select id="cal-ano" onchange="renderizarCalendario()" style="margin: 0; padding: 6px;">
+                <option value="2026" selected>2026</option>
+                <option value="2027">2027</option>
+              </select>
+              <select id="cal-colaborador" onchange="renderizarCalendario()" style="margin: 0; padding: 6px;">
+              </select>
+            </div>
+          </div>
+          <div id="calendar-container"></div>
+        </div>
+
+        <div style="overflow-x: auto; margin-top: 20px;">
+          <h4 id="tabela-titulo">Histórico Geral em Tabela</h4>
+          <table>
+            <thead>
+              <tr>
+                <th>Data</th>
+                <th>Colaborador (Filial / Função)</th>
+                <th>Entrada</th>
+                <th>Início Pausa</th>
+                <th>Retorno Pausa</th>
+                <th>Saída</th>
+                <th>Trabalhado</th>
+                <th>Saldo Dia</th>
+                <th id="th-acoes-adm">Ações (ADM)</th>
+              </tr>
+            </thead>
+            <tbody id="admin-table-body"></tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL DE CADASTRO DE NOVO FUNCIONÁRIO -->
+  <div id="funcionario-modal" class="modal hidden">
+    <div class="modal-content">
+      <h3>👤 Cadastrar Novo Funcionário</h3>
+      <p style="font-size: 13px; color: #4b5563;">Preencha os dados do novo colaborador no ZIMO:</p>
+
+      <label>Nome Completo:</label>
+      <input type="text" id="novo-func-nome" placeholder="Ex: João da Silva">
+
+      <label>ID Numérico de Acesso:</label>
+      <input type="text" id="novo-func-id" placeholder="Ex: 04" pattern="[0-9]*" inputmode="numeric">
+
+      <label>Senha Inicial:</label>
+      <input type="password" id="novo-func-senha" placeholder="Digite uma senha">
+
+      <label>Unidade / Filial:</label>
+      <select id="novo-func-filial">
+        <option value="belem">Belém (Matriz)</option>
+        <option value="paragominas">Paragominas (Filial)</option>
+        <option value="maraba">Marabá (Filial)</option>
+      </select>
+
+      <label>Função / Cargo:</label>
+      <input type="text" id="novo-func-funcao" placeholder="Ex: Técnico de Suporte">
+
+      <div style="display: flex; gap: 10px; justify-content: flex-end; margin-top: 15px;">
+        <button class="btn-sec" onclick="fecharModalNovoFuncionario()">Cancelar</button>
+        <button class="btn-green" onclick="salvarNovoFuncionario()">Salvar Cadastro</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL DE EDIÇÃO DE PONTO -->
+  <div id="edit-modal" class="modal hidden">
+    <div class="modal-content">
+      <h3>Editar / Lançar Registro</h3>
+      <p id="edit-info" style="font-size: 13px; color: #4b5563;"></p>
+      <input type="hidden" id="edit-id">
+
+      <label>Data:</label>
+      <input type="date" id="edit-data">
+
+      <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-bottom: 12px;">
+        <button type="button" class="btn-blue" style="padding: 10px 8px; font-size: 13px;"
+          onclick="marcarComoFeriadoNoModal()">🎉 Marcar Feriado</button>
+        <button type="button" class="btn-red" style="padding: 10px 8px; font-size: 13px;"
+          onclick="marcarComoFaltaNoModal()">❌ Marcar Falta</button>
+      </div>
+
+      <label>Entrada (HH:MM):</label>
+      <input type="time" id="edit-entrada">
+      <label>Início Pausa (HH:MM):</label>
+      <input type="time" id="edit-pausa">
+      <label>Retorno Pausa (HH:MM):</label>
+      <input type="time" id="edit-retorno">
+      <label>Saída (HH:MM):</label>
+      <input type="time" id="edit-saida">
+      <label>Justificativa / Motivo:</label>
+      <input type="text" id="edit-justificativa" placeholder="Ex: Trabalho normal, Falta ou Feriado">
+
+      <div style="display: flex; gap: 10px; justify-content: flex-end; margin-top: 15px;">
+        <button class="btn-sec" onclick="fecharModal()">Cancelar</button>
+        <button class="btn-green" onclick="salvarEdicaoFirebase()">Salvar Alterações</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const JORNADA_SEMANA_MINUTOS = 480;
+    const JORNADA_SABADO_MINUTOS = 240;
+
+    // Cerca-eletrônica por filial (raio em metros)
+    const FILIAIS_GEO = {
+      paragominas: {
+        nome: 'Paragominas - Av. das Castanheiras, Qd 43, Juparanã',
+        lat: -2.9817752,
+        lng: -47.3791232,
+        raioMetros: 200
+      }
+    };
+
+    let usuariosCadastrados = {
+      '31215711': { id: 'wagner', nome: 'Wagner Barral', senha: '3121', perfil: 'admin', filial: 'paragominas', filialNome: 'Administração Geral', funcao: 'Administrador / Operacional' },
+      '5710': { id: 'patroa', nome: 'Patroa / Gestão', senha: '2811', perfil: 'visualizador', filial: 'todas', filialNome: 'Gestão Geral', funcao: 'Gestora' },
+      '110': { id: 'willian', nome: 'Willian Guimarães', senha: '12345', perfil: 'colaborador', filial: 'paragominas', filialNome: 'Paragominas', funcao: 'Motorista' },
+      '220': { id: 'marciano', nome: 'Marciano', senha: '12345', perfil: 'colaborador', filial: 'paragominas', filialNome: 'Paragominas', funcao: 'Ajudante de Carga e Descarga' },
+      '330': { id: 'vinicius', nome: 'Vinicius Gomes', senha: '12345', perfil: 'colaborador', filial: 'paragominas', filialNome: 'Paragominas', funcao: 'Ajudante de Carga e Descarga' }
+    };
+
+    const NOMES_FILIAIS = {
+      'belem': 'Belém (Matriz)',
+      'paragominas': 'Paragominas (Filial)',
+      'maraba': 'Marabá (Filial)'
+    };
+
+    let registros = [];
+    let usuarioLogado = null;
+    let feriadosBrasil = {};
+
+    let tipoPontoPendente = null;
+    let streamCameraAtual = null;
+    let coordsAtuais = null;
+
+    function calcularDistanciaMetros(lat1, lon1, lat2, lon2) {
+      const R = 6371000;
+      const dLat = (lat2 - lat1) * Math.PI / 180;
+      const dLon = (lon2 - lon1) * Math.PI / 180;
+      const a =
+        Math.sin(dLat / 2) * Math.sin(dLat / 2) +
+        Math.cos(lat1 * Math.PI / 180) * Math.cos(lat2 * Math.PI / 180) *
+        Math.sin(dLon / 2) * Math.sin(dLon / 2);
+      const c = 2 * Math.atan2(Math.sqrt(a), Math.sqrt(1 - a));
+      return Math.round(R * c);
+    }
+
+    function avaliarLocalizacaoFilial(filial, lat, lng) {
+      const config = FILIAIS_GEO[filial];
+      if (!config) {
+        return {
+          temRegra: false,
+          dentroDoRaio: true,
+          distanciaMetros: null,
+          raioMetros: null,
+          alertaTexto: null
+        };
+      }
+
+      const dist = calcularDistanciaMetros(lat, lng, config.lat, config.lng);
+      const dentro = dist <= config.raioMetros;
+
+      return {
+        temRegra: true,
+        dentroDoRaio: dentro,
+        distanciaMetros: dist,
+        raioMetros: config.raioMetros,
+        alertaTexto: dentro
+          ? `Dentro da filial (${dist}m / máx. ${config.raioMetros}m)`
+          : `Fora da filial (${dist}m / máx. ${config.raioMetros}m)`
+      };
+    }
+
+    function obterListaTrabalhadores(filialFiltro = 'todas') {
+      const trabs = Object.values(usuariosCadastrados).filter(u => u.perfil !== 'visualizador');
+      if (filialFiltro === 'todas') return trabs;
+      return trabs.filter(u => u.filial === filialFiltro || u.filial === 'todas');
+    }
+
+    function gerarFeriadosNacionaisLocais(ano) {
+      const a = ano % 19;
+      const b = Math.floor(ano / 100);
+      const c = ano % 100;
+      const d = Math.floor(b / 4);
+      const e = b % 4;
+      const f = Math.floor((b + 8) / 25);
+      const g = Math.floor((b - f + 1) / 3);
+      const h = (19 * a + b - d - g + 15) % 30;
+      const i = Math.floor(c / 4);
+      const k = c % 4;
+      const l = (32 + 2 * e + 2 * i - h - k) % 7;
+      const m = Math.floor((a + 11 * h + 22 * l) / 451);
+      const mesPascoa = Math.floor((h + l - 7 * m + 114) / 31);
+      const diaPascoa = ((h + l - 7 * m + 114) % 31) + 1;
+
+      const pascoa = new Date(ano, mesPascoa - 1, diaPascoa);
+
+      function somarDias(dataBase, dias) {
+        const nova = new Date(dataBase);
+        nova.setDate(nova.getDate() + dias);
+        const y = nova.getFullYear();
+        const mo = String(nova.getMonth() + 1).padStart(2, '0');
+        const da = String(nova.getDate()).padStart(2, '0');
+        return `${y}-${mo}-${da}`;
+      }
+
+      const lista = {
+        [`${ano}-01-01`]: 'Confraternização Universal',
+        [somarDias(pascoa, -47)]: 'Carnaval',
+        [somarDias(pascoa, -2)]: 'Sexta-feira Santa',
+        [`${ano}-04-21`]: 'Tiradentes',
+        [`${ano}-05-01`]: 'Dia do Trabalho',
+        [somarDias(pascoa, 60)]: 'Corpus Christi',
+        [`${ano}-09-07`]: 'Independência do Brasil',
+        [`${ano}-10-12`]: 'Nossa Sra. Aparecida',
+        [`${ano}-11-02`]: 'Finados',
+        [`${ano}-11-15`]: 'Proclamação da República',
+        [`${ano}-11-20`]: 'Consciência Negra',
+        [`${ano}-12-25`]: 'Natal'
+      };
+
+      Object.assign(feriadosBrasil, lista);
+    }
+
+    async function sincronizarFeriadosBrasil(ano) {
+      gerarFeriadosNacionaisLocais(ano);
+      try {
+        const resp = await fetch(`https://brasilapi.com.br/api/feriados/v1/${ano}`);
+        if (resp.ok) {
+          const dados = await resp.json();
+          dados.forEach(item => {
+            feriadosBrasil[item.date] = item.name;
+          });
+          if (usuarioLogado && (usuarioLogado.perfil === 'admin' || usuarioLogado.perfil === 'visualizador')) {
+            renderizarAdmin();
+          }
+        }
+      } catch (e) {
+        console.warn("Usando tabela interna de feriados para", ano);
+      }
+    }
+
+    function obterFeriado(dataIso) {
+      const ano = parseInt(dataIso.split('-')[0]);
+      if (!feriadosBrasil[`${ano}-01-01`]) {
+        gerarFeriadosNacionaisLocais(ano);
+      }
+      return feriadosBrasil[dataIso] || null;
+    }
+
+    function ehRegistroFeriado(reg) {
+      if (!reg) return false;
+      if (obterFeriado(reg.data)) return true;
+      if (reg.justificativa && reg.justificativa.toLowerCase().includes('feriado')) return true;
+      return false;
+    }
+
+    sincronizarFeriadosBrasil(2026);
+    sincronizarFeriadosBrasil(2027);
+
+    setInterval(() => {
+      const agora = new Date();
+      document.getElementById('live-clock').innerText = agora.toLocaleTimeString('pt-BR');
+    }, 1000);
+
+    function getHojeISO() {
+      const d = new Date();
+      return d.toISOString().split('T')[0];
+    }
+
+    function verificarIdEmTempoReal() {
+      const idDigitado = document.getElementById('login-id').value.trim();
+      const spanNome = document.getElementById('login-nome-detectado');
+
+      if (idDigitado === "") {
+        spanNome.innerText = "";
+        return;
+      }
+
+      const user = usuariosCadastrados[idDigitado];
+      if (user) {
+        spanNome.innerText = `👋 Olá, ${user.nome}!`;
+        spanNome.style.color = "var(--green)";
+      } else {
+        spanNome.innerText = "❌ ID não encontrado";
+        spanNome.style.color = "var(--red)";
+      }
+    }
+
+    async function inicializarSistemaZimo() {
+      await carregarUsuariosDoFirebase();
+      await carregarTodosRegistros();
+    }
+
+    async function carregarUsuariosDoFirebase() {
+      try {
+        const snap = await window.getDocs(window.collection(window.db, "usuarios_zimo"));
+        if (!snap.empty) {
+          snap.forEach(docSnap => {
+            const dados = docSnap.data();
+            usuariosCadastrados[dados.idAcesso] = dados;
+          });
+        }
+      } catch (e) {
+        console.warn("Usando usuários padrão locais.");
+      }
+    }
+
+    async function carregarTodosRegistros() {
+      try {
+        const querySnapshot = await window.getDocs(window.collection(window.db, "registros_ponto"));
+        registros = [];
+        querySnapshot.forEach((doc) => {
+          registros.push(doc.data());
+        });
+
+        if (registros.length === 0) {
+          await popularDadosPlanilhaNovembro();
+        }
+
+        if (usuarioLogado) {
+          if (usuarioLogado.perfil === 'admin' || usuarioLogado.perfil === 'visualizador') {
+            atualizarFiltroColaboradores();
+            renderizarAdmin();
+          } else {
+            atualizarTelaUsuario();
+          }
+        }
+      } catch (e) {
+        console.error("Erro ao carregar do Firebase:", e);
+      }
+    }
+
+    async function popularDadosPlanilhaNovembro() {
+      const diasNovembro = [
+        { dia: '2026-11-02', tipo: 'FER' },
+        { dia: '2026-11-03', tipo: 'PRE' },
+        { dia: '2026-11-04', tipo: 'PRE' },
+        { dia: '2026-11-05', tipo: 'PRE' },
+        { dia: '2026-11-06', tipo: 'PRE' },
+        { dia: '2026-11-07', tipo: 'PRE', willian: 'LIB' },
+        { dia: '2026-11-09', tipo: 'PRE', willian: 'FAL' },
+        { dia: '2026-11-10', tipo: 'PRE' },
+        { dia: '2026-11-11', tipo: 'PRE' },
+        { dia: '2026-11-12', tipo: 'PRE' },
+        { dia: '2026-11-13', tipo: 'PRE' },
+        { dia: '2026-11-14', tipo: 'PRE' },
+        { dia: '2026-11-16', tipo: 'PRE' },
+        { dia: '2026-11-17', tipo: 'PRE' },
+        { dia: '2026-11-18', tipo: 'PRE' },
+        { dia: '2026-11-19', tipo: 'PRE' },
+        { dia: '2026-11-20', tipo: 'MAN' },
+        { dia: '2026-11-21', tipo: 'LIB' }
+      ];
+
+      const usuarios = obterListaTrabalhadores('todas');
+
+      for (const item of diasNovembro) {
+        for (const u of usuarios) {
+          let statusUser = item.tipo;
+          if (u.id === 'willian' && item.willian) {
+            statusUser = item.willian;
+          }
+
+          let entrada = '08:00';
+          let pausa_inicio = '12:00';
+          let pausa_retorno = '14:00';
+          let saida = '18:00';
+          let justificativa = '';
+
+          const partesData = item.dia.split('-');
+          const dataObj = new Date(partesData[0], partesData[1] - 1, partesData[2]);
+          const diaSemana = dataObj.getDay();
+          const nomeFeriado = obterFeriado(item.dia);
+
+          if (statusUser === 'FER' || statusUser === 'DOMINGO' || diaSemana === 0) {
+            entrada = ''; pausa_inicio = ''; pausa_retorno = ''; saida = '';
+            justificativa = nomeFeriado ? `Feriado (${nomeFeriado})` : (diaSemana === 0 ? 'Domingo' : 'Feriado');
+          } else if (diaSemana === 6) {
+            pausa_inicio = ''; pausa_retorno = ''; saida = '12:00';
+            justificativa = 'Sábado (Até 12h)';
+          } else if (statusUser === 'LIB' || statusUser === 'MAN') {
+            pausa_inicio = ''; pausa_retorno = ''; saida = '12:00';
+            justificativa = nomeFeriado ? `Feriado (${nomeFeriado}) - Manhã` : 'Liberado / Manhã';
+          } else if (statusUser === 'FAL') {
+            entrada = ''; pausa_inicio = ''; pausa_retorno = ''; saida = '';
+            justificativa = 'Falta';
+          }
+
+          const docId = `${item.dia}_${u.id}`;
+          const regObj = {
+            id: docId,
+            userId: u.id,
+            nome: u.nome,
+            filial: u.filial,
+            data: item.dia,
+            entrada: entrada,
+            pausa_inicio: pausa_inicio,
+            pausa_retorno: pausa_retorno,
+            saida: saida,
+            justificativa: justificativa
+          };
+
+          registros.push(regObj);
+          await window.setDoc(window.doc(window.db, "registros_ponto", docId), regObj);
+        }
+      }
+    }
+
+    // =========================================================================
+    // LÓGICA DO MODAL DE CÂMERA (SELFIE) + LOCALIZAÇÃO GPS + CERCA PARAGOMINAS
+    // =========================================================================
+
+    async function abrirModalCameraPonto(tipo) {
+      tipoPontoPendente = tipo;
+      coordsAtuais = null;
+
+      const titulos = {
+        'entrada': '📸 Selfie: Registrar Entrada',
+        'pausa_inicio': '📸 Selfie: Iniciar Pausa',
+        'pausa_retorno': '📸 Selfie: Retorno da Pausa',
+        'saida': '📸 Selfie: Registrar Saída'
+      };
+
+      document.getElementById('camera-modal-titulo').innerText = titulos[tipo] || '📸 Confirmação de Ponto';
+      const gpsBox = document.getElementById('gps-status-box');
+      const btnConfirmar = document.getElementById('btn-confirmar-selfie');
+
+      gpsBox.innerHTML = '📍 Buscando sua localização GPS...';
+      gpsBox.style.borderLeftColor = '#0284c7';
+      btnConfirmar.disabled = true;
+      btnConfirmar.innerText = '⏳ Aguardando Câmera/GPS...';
+
+      document.getElementById('camera-modal').classList.remove('hidden');
+
+      let cameraPronta = false;
+      let gpsPronto = false;
+
+      function checarLiberacaoBotao() {
+        if (cameraPronta && gpsPronto) {
+          btnConfirmar.disabled = false;
+          btnConfirmar.innerText = '📸 Tirar Foto & Confirmar Ponto';
+        }
+      }
+
+      try {
+        streamCameraAtual = await navigator.mediaDevices.getUserMedia({
+          video: { facingMode: "user", width: { ideal: 480 }, height: { ideal: 360 } },
+          audio: false
+        });
+        const videoEl = document.getElementById('camera-video');
+        videoEl.srcObject = streamCameraAtual;
+        await videoEl.play();
+        cameraPronta = true;
+        checarLiberacaoBotao();
+      } catch (err) {
+        console.error("Erro ao acessar câmera:", err);
+        gpsBox.innerHTML = `❌ <b>Erro na Câmera (${err.name || 'Erro'}):</b> Permita o acesso à câmera nas configurações do navegador.`;
+        gpsBox.style.borderLeftColor = 'var(--red)';
+      }
+
+      if (!navigator.geolocation) {
+        gpsBox.innerHTML = '❌ Seu navegador não suporta GPS.';
+        gpsBox.style.borderLeftColor = 'var(--red)';
+        return;
+      }
+
+      navigator.geolocation.getCurrentPosition(
+        (pos) => {
+          const lat = pos.coords.latitude;
+          const lng = pos.coords.longitude;
+          const precisao = Math.round(pos.coords.accuracy);
+          const geoInfo = avaliarLocalizacaoFilial(usuarioLogado.filial, lat, lng);
+
+          coordsAtuais = {
+            lat,
+            lng,
+            precisao,
+            ...geoInfo
+          };
+
+          let statusCercaHtml = '';
+          if (geoInfo.temRegra) {
+            statusCercaHtml = geoInfo.dentroDoRaio
+              ? `<br><span style="color:var(--green);font-weight:700;">🟢 ${geoInfo.alertaTexto}</span>`
+              : `<br><span style="color:#b45309;font-weight:700;">⚠️ ${geoInfo.alertaTexto} (será registrado com aviso)</span>`;
+          }
+
+          gpsBox.innerHTML = `✅ <b>Localização Confirmada!</b><br>Lat: ${lat.toFixed(5)} | Lng: ${lng.toFixed(5)} (Precisão: ~${precisao}m)${statusCercaHtml}`;
+          gpsBox.style.borderLeftColor = geoInfo.temRegra && !geoInfo.dentroDoRaio ? 'var(--orange)' : 'var(--green)';
+          gpsPronto = true;
+          checarLiberacaoBotao();
+        },
+        (err) => {
+          console.error("Erro GPS:", err);
+          gpsBox.innerHTML = `❌ <b>Erro no GPS (${err.message || 'Permissão negada'}):</b> Ative a localização do aparelho e permita no navegador.`;
+          gpsBox.style.borderLeftColor = 'var(--red)';
+        },
+        { enableHighAccuracy: true, timeout: 15000, maximumAge: 0 }
+      );
+    }
+
+    function fecharModalCamera() {
+      if (streamCameraAtual) {
+        streamCameraAtual.getTracks().forEach(track => track.stop());
+        streamCameraAtual = null;
+      }
+      document.getElementById('camera-modal').classList.add('hidden');
+      tipoPontoPendente = null;
+    }
+
+    async function confirmarPontoComSelfie() {
+      if (!tipoPontoPendente || !coordsAtuais) return;
+
+      const btnConfirmar = document.getElementById('btn-confirmar-selfie');
+      btnConfirmar.disabled = true;
+      btnConfirmar.innerText = '⏳ Salvando Selfie e Ponto...';
+
+      const videoEl = document.getElementById('camera-video');
+      const canvas = document.createElement('canvas');
+      canvas.width = 320;
+      canvas.height = 240;
+      const ctx = canvas.getContext('2d');
+
+      ctx.translate(canvas.width, 0);
+      ctx.scale(-1, 1);
+      ctx.drawImage(videoEl, 0, 0, canvas.width, canvas.height);
+
+      const fotoBase64 = canvas.toDataURL('image/jpeg', 0.6);
+
+      const hoje = getHojeISO();
+      const horaAtual = new Date().toLocaleTimeString('pt-BR', { hour: '2-digit', minute: '2-digit' });
+      const docId = `${hoje}_${usuarioLogado.id}`;
+      const mapsLink = `https://www.google.com/maps?q=${coordsAtuais.lat},${coordsAtuais.lng}`;
+
+      let urlFotoFinal = fotoBase64;
+
+      try {
+        if (window.storage && window.storageRef && window.uploadString && window.getDownloadURL) {
+          const caminhoStorage = `selfies_ponto/${hoje}/${usuarioLogado.id}_${tipoPontoPendente}_${Date.now()}.jpg`;
+          const fileRef = window.storageRef(window.storage, caminhoStorage);
+          await window.uploadString(fileRef, fotoBase64, 'data_url');
+          urlFotoFinal = await window.getDownloadURL(fileRef);
+        }
+      } catch (storageErr) {
+        console.warn("Storage indisponível no momento, usando foto comprimida:", storageErr);
+      }
+
+      let reg = registros.find(r => r.id === docId);
+      if (!reg) {
+        reg = {
+          id: docId,
+          userId: usuarioLogado.id,
+          nome: usuarioLogado.nome,
+          filial: usuarioLogado.filial,
+          data: hoje,
+          entrada: '',
+          pausa_inicio: '',
+          pausa_retorno: '',
+          saida: '',
+          justificativa: 'Trabalho normal',
+          auditoria: {}
+        };
+      }
+
+      if (!reg.auditoria) reg.auditoria = {};
+
+      if (tipoPontoPendente === 'entrada') reg.entrada = horaAtual;
+      if (tipoPontoPendente === 'pausa_inicio') reg.pausa_inicio = horaAtual;
+      if (tipoPontoPendente === 'pausa_retorno') reg.pausa_retorno = horaAtual;
+      if (tipoPontoPendente === 'saida') reg.saida = horaAtual;
+
+      reg.auditoria[tipoPontoPendente] = {
+        hora: horaAtual,
+        foto: urlFotoFinal,
+        lat: coordsAtuais.lat,
+        lng: coordsAtuais.lng,
+        precisao: coordsAtuais.precisao,
+        linkMapa: mapsLink,
+        dentroDoRaio: coordsAtuais.dentroDoRaio,
+        distanciaMetros: coordsAtuais.distanciaMetros,
+        raioMetros: coordsAtuais.raioMetros,
+        alertaDistancia: coordsAtuais.alertaTexto || null
+      };
+
+      await window.setDoc(window.doc(window.db, "registros_ponto", docId), reg);
+
+      const idx = registros.findIndex(r => r.id === docId);
+      if (idx >= 0) registros[idx] = reg;
+      else registros.push(reg);
+
+      const tipoSalvo = tipoPontoPendente;
+      const avisoFora = coordsAtuais.temRegra && !coordsAtuais.dentroDoRaio ? coordsAtuais.alertaTexto : null;
+
+      fecharModalCamera();
+      atualizarTelaUsuario();
+      if (usuarioLogado.perfil === 'admin') renderizarAdmin();
+
+      if (avisoFora) {
+        alert(`✅ Ponto (${tipoSalvo.replace('_', ' ').toUpperCase()}) registrado às ${horaAtual}!\n⚠️ Aviso: ${avisoFora}.`);
+      } else {
+        alert(`✅ Ponto (${tipoSalvo.replace('_', ' ').toUpperCase()}) registrado às ${horaAtual} com Selfie e GPS!`);
+      }
+    }
+
+    function obterResumoAlertasDistancia(reg) {
+      if (!reg || !reg.auditoria) return [];
+      const alertas = [];
+      for (const dados of Object.values(reg.auditoria)) {
+        if (dados && dados.dentroDoRaio === false && dados.alertaDistancia) {
+          alertas.push(`${dados.hora}: ${dados.alertaDistancia}`);
+        }
+      }
+      return alertas;
+    }
+
+    function abrirModalAuditoria(regId) {
+      const reg = registros.find(r => r.id === regId);
+      if (!reg || !reg.auditoria) return;
+
+      document.getElementById('auditoria-subtitulo').innerText = `Colaborador: ${reg.nome} | Data: ${reg.data.split('-').reverse().join('/')}`;
+      const listaDiv = document.getElementById('auditoria-lista');
+      listaDiv.innerHTML = '';
+
+      const nomesTipos = {
+        'entrada': '1. Entrada',
+        'pausa_inicio': '2. Início da Pausa',
+        'pausa_retorno': '3. Retorno da Pausa',
+        'saida': '4. Saída'
+      };
+
+      let encontrou = false;
+      for (const [chave, label] of Object.entries(nomesTipos)) {
+        const dados = reg.auditoria[chave];
+        if (dados) {
+          encontrou = true;
+          const mapsUrl = dados.linkMapa || `https://www.google.com/maps?q=${dados.lat},${dados.lng}`;
+          const badgeDist = dados.alertaDistancia
+            ? `<div style="margin-top:6px;font-size:12px;font-weight:700;color:${dados.dentroDoRaio === false ? '#b45309' : 'var(--green)'};">${dados.dentroDoRaio === false ? '⚠️' : '🟢'} ${dados.alertaDistancia}</div>`
+            : '';
+
+          const card = document.createElement('div');
+          card.className = 'auditoria-foto-card';
+          card.innerHTML = `
+            <div style="display:flex; justify-content:space-between; align-items:center;">
+              <strong>${label} — ${dados.hora}</strong>
+              <a href="${mapsUrl}" target="_blank" style="background:#0284c7; color:white; padding:4px 8px; border-radius:4px; text-decoration:none; font-size:12px; font-weight:600;">
+                🗺️ Ver no Mapa
+              </a>
+            </div>
+            ${badgeDist}
+            <div style="font-size:11px; color:#6b7280; margin-top:4px;">
+              Coordenadas: ${dados.lat.toFixed(5)}, ${dados.lng.toFixed(5)} (Precisão: ~${dados.precisao || '?'}m)
+            </div>
+            ${dados.foto ? `<img src="${dados.foto}" alt="Selfie ${label}">` : ''}
+          `;
+          listaDiv.appendChild(card);
+        }
+      }
+
+      if (!encontrou) {
+        listaDiv.innerHTML = '<p style="font-size:13px; color:#6b7280;">Nenhuma foto registrada para este dia.</p>';
+      }
+
+      document.getElementById('auditoria-modal').classList.remove('hidden');
+    }
+
+    function fecharModalAuditoria() {
+      document.getElementById('auditoria-modal').classList.add('hidden');
+    }
+
+    // =========================================================================
+    // FERIADOS, CÁLCULOS E RENDERIZAÇÃO
+    // =========================================================================
+
+    async function salvarFeriadoGeralFirebase() {
+      const dataFeriado = document.getElementById('feriado-data').value;
+      const nomeFeriado = document.getElementById('feriado-nome').value.trim();
+      const selectFilialModal = document.getElementById('feriado-filial');
+      const filialEscolhida = selectFilialModal ? selectFilialModal.value : 'todas';
+
+      if (!dataFeriado || !nomeFeriado) {
+        alert('Por favor, preencha a data e o nome/motivo do feriado.');
+        return;
+      }
+
+      const todosTrabalhadores = Object.values(usuariosCadastrados).filter(u => u.perfil !== 'visualizador');
+      let trabalhadoresAfetados = filialEscolhida === 'todas'
+        ? todosTrabalhadores
+        : todosTrabalhadores.filter(u => u.filial === filialEscolhida);
+
+      if (trabalhadoresAfetados.length === 0) {
+        alert('Nenhum colaborador encontrado para a filial selecionada.');
+        return;
+      }
+
+      for (const u of trabalhadoresAfetados) {
+        const docId = `${dataFeriado}_${u.id}`;
+        const regObj = {
+          id: docId,
+          userId: u.id,
+          nome: u.nome,
+          filial: u.filial,
+          data: dataFeriado,
+          entrada: '',
+          pausa_inicio: '',
+          pausa_retorno: '',
+          saida: '',
+          justificativa: `Feriado (${nomeFeriado})`
+        };
+
+        await window.setDoc(window.doc(window.db, "registros_ponto", docId), regObj);
+
+        const index = registros.findIndex(r => r.id === docId);
+        if (index >= 0) {
+          registros[index] = regObj;
+        } else {
+          registros.push(regObj);
+        }
+      }
+
+      alert(`Feriado "${nomeFeriado}" aplicado com sucesso!`);
+      fecharModalFeriado();
+      renderizarAdmin();
+    }
+
+    async function removerFeriadoFirebase() {
+      const dataFeriado = document.getElementById('feriado-data').value;
+      const selectFilialModal = document.getElementById('feriado-filial');
+      const filialEscolhida = selectFilialModal ? selectFilialModal.value : 'todas';
+
+      if (!dataFeriado) {
+        alert('Por favor, selecione a data do feriado que deseja remover.');
+        return;
+      }
+
+      if (!confirm(`Deseja realmente remover o feriado da data ${dataFeriado.split('-').reverse().join('/')}?`)) {
+        return;
+      }
+
+      const todosTrabalhadores = Object.values(usuariosCadastrados).filter(u => u.perfil !== 'visualizador');
+      let trabalhadoresAfetados = filialEscolhida === 'todas'
+        ? todosTrabalhadores
+        : todosTrabalhadores.filter(u => u.filial === filialEscolhida);
+
+      for (const u of trabalhadoresAfetados) {
+        const docId = `${dataFeriado}_${u.id}`;
+        try {
+          if (window.deleteDoc && window.doc && window.db) {
+            await window.deleteDoc(window.doc(window.db, "registros_ponto", docId));
+          }
+        } catch (e) {
+          console.warn("Documento não encontrado:", docId);
+        }
+        registros = registros.filter(r => r.id !== docId);
+      }
+
+      alert('Feriado removido com sucesso!');
+      fecharModalFeriado();
+      renderizarAdmin();
+    }
+
+    function abrirModalFeriadoGeral() {
+      document.getElementById('feriado-data').value = getHojeISO();
+      document.getElementById('feriado-nome').value = '';
+      document.getElementById('feriado-modal').classList.remove('hidden');
+    }
+
+    function fecharModalFeriado() {
+      document.getElementById('feriado-modal').classList.add('hidden');
+    }
+
+    function horaParaMinutos(hhmm) {
+      if (!hhmm) return null;
+      const [h, m] = hhmm.split(':').map(Number);
+      return h * 60 + m;
+    }
+
+    function minutosParaHora(min) {
+      if (min === null || isNaN(min)) return '--';
+      const sinal = min < 0 ? '-' : '+';
+      const abs = Math.abs(min);
+      const h = Math.floor(abs / 60);
+      const m = abs % 60;
+      return `${sinal}${String(h).padStart(2, '0')}h${String(m).padStart(2, '0')}m`;
+    }
+
+    function minutosDuracao(min) {
+      if (min <= 0) return '00h00m';
+      const h = String(Math.floor(min / 60)).padStart(2, '0');
+      const m = String(min % 60).padStart(2, '0');
+      return `${h}h${m}m`;
+    }
+
+    function calcularJornada(reg) {
+      const partes = reg.data.split('-');
+      const dataObj = new Date(partes[0], partes[1] - 1, partes[2]);
+      const diaSemana = dataObj.getDay();
+      const ehFeriado = ehRegistroFeriado(reg);
+
+      let meta = JORNADA_SEMANA_MINUTOS;
+      if (diaSemana === 0 || ehFeriado) {
+        meta = 0;
+      } else if (diaSemana === 6) {
+        meta = JORNADA_SABADO_MINUTOS;
+      }
+
+      if (ehFeriado && (!reg.entrada || !reg.saida)) {
+        return { trabalhado: 0, saldo: 0, completo: true };
+      }
+
+      if (reg.justificativa === 'Falta') {
+        return { trabalhado: 0, saldo: -meta, completo: true };
+      }
+
+      const ent = horaParaMinutos(reg.entrada);
+      const pIni = horaParaMinutos(reg.pausa_inicio);
+      const pRet = horaParaMinutos(reg.pausa_retorno);
+      const sai = horaParaMinutos(reg.saida);
+
+      if (ent === null || sai === null) {
+        return { trabalhado: 0, saldo: 0, completo: false };
+      }
+
+      let total = sai - ent;
+      if (pIni !== null && pRet !== null) {
+        total -= (pRet - pIni);
+      }
+
+      return {
+        trabalhado: total,
+        saldo: total - meta,
+        completo: true
+      };
+    }
+
+    function atualizarTelaUsuario() {
+      const hoje = getHojeISO();
+      const docId = `${hoje}_${usuarioLogado.id}`;
+      const regHoje = registros.find(r => r.id === docId);
+
+      const divResumo = document.getElementById('meu-resumo-hoje');
+      if (regHoje) {
+        const alertas = obterResumoAlertasDistancia(regHoje);
+        const avisoHtml = alertas.length > 0
+          ? `<br><span class="badge-alerta-gps">⚠️ ${alertas.join(' | ')}</span>`
+          : '';
+        divResumo.innerHTML = `<p style="font-size:13px; color:var(--green); font-weight:600;">Status de Hoje: Entrada ${regHoje.entrada || '--:--'} | Pausa ${regHoje.pausa_inicio || '--:--'} | Retorno ${regHoje.pausa_retorno || '--:--'} | Saída ${regHoje.saida || '--:--'}${avisoHtml}</p>`;
+      } else {
+        divResumo.innerHTML = `<p style="font-size:13px; color:#6b7280;">Nenhum registro de ponto para hoje ainda.</p>`;
+      }
+
+      const tbody = document.getElementById('meu-historico-body');
+      tbody.innerHTML = '';
+      const meusRegs = registros.filter(r => r.userId === usuarioLogado.id).sort((a, b) => b.data.localeCompare(a.data));
+
+      meusRegs.forEach(r => {
+        const j = calcularJornada(r);
+        const alertas = obterResumoAlertasDistancia(r);
+        const tr = document.createElement('tr');
+        tr.innerHTML = `
+          <td>${r.data.split('-').reverse().join('/')}</td>
+          <td>${r.entrada || '--:--'}</td>
+          <td>${r.pausa_inicio || '--:--'}</td>
+          <td>${r.pausa_retorno || '--:--'}</td>
+          <td>${r.saida || '--:--'}</td>
+          <td>${minutosDuracao(j.trabalhado)}</td>
+          <td class="${j.saldo >= 0 ? 'saldo-pos' : 'saldo-neg'}">${minutosParaHora(j.saldo)} ${r.justificativa ? `<br><span class="badge-feriado-tbl">${r.justificativa}</span>` : ''} ${alertas.length > 0 ? `<br><span class="badge-alerta-gps">⚠️ Fora do raio (200m)</span>` : ''}</td>
+        `;
+        tbody.appendChild(tr);
+      });
+    }
+
+    function atualizarFiltroColaboradores() {
+      const filialFiltro = document.getElementById('filter-filial').value;
+      const selectUser = document.getElementById('filter-user');
+      const selectCalUser = document.getElementById('cal-colaborador');
+
+      const trabalhadores = obterListaTrabalhadores(filialFiltro);
+
+      selectUser.innerHTML = '<option value="todos">Todos da Filial Selecionada</option>';
+      selectCalUser.innerHTML = '';
+
+      trabalhadores.forEach(u => {
+        selectUser.innerHTML += `<option value="${u.id}">${u.nome} (${NOMES_FILIAIS[u.filial] || u.filial})</option>`;
+        selectCalUser.innerHTML += `<option value="${u.id}">${u.nome} - ${u.funcao || 'Colaborador'} (${NOMES_FILIAIS[u.filial] || u.filial})</option>`;
+      });
+
+      renderizarCalendario();
+    }
+
+    function renderizarAdmin() {
+      const filialFiltro = document.getElementById('filter-filial').value;
+      const userFiltro = document.getElementById('filter-user').value;
+
+      let trabalhadores = obterListaTrabalhadores(filialFiltro);
+      if (userFiltro !== 'todos') {
+        trabalhadores = trabalhadores.filter(u => u.id === userFiltro);
+      }
+
+      const summaryDiv = document.getElementById('admin-summary');
+      summaryDiv.innerHTML = '';
+
+      trabalhadores.forEach(u => {
+        const regsU = registros.filter(r => r.userId === u.id);
+        let saldoTotal = 0;
+        let presencas = 0;
+        let faltas = 0;
+
+        regsU.forEach(r => {
+          const j = calcularJornada(r);
+          if (j.completo) saldoTotal += j.saldo;
+          if (r.entrada && r.saida) presencas++;
+          if (r.justificativa === 'Falta') faltas++;
+        });
+
+        const card = document.createElement('div');
+        card.className = 'summary-item';
+        card.innerHTML = `
+          <h4 style="margin-bottom: 4px;">${u.nome}</h4>
+          <span style="font-size:12px; color:#6b7280;">📌 ${u.funcao || 'Colaborador'}</span><br>
+          <span style="font-size:12px; color:#6b7280;">📍 ${NOMES_FILIAIS[u.filial] || u.filial}</span>
+          <div style="margin-top: 8px; font-size: 15px; font-weight: bold;" class="${saldoTotal >= 0 ? 'saldo-pos' : 'saldo-neg'}">
+            Saldo: ${minutosParaHora(saldoTotal)}
+          </div>
+          <div style="font-size: 12px; color: #4b5563; margin-top: 4px;">
+            ✅ Presenças: ${presencas} | ❌ Faltas: ${faltas}
+          </div>
+        `;
+        summaryDiv.appendChild(card);
+      });
+
+      const tbody = document.getElementById('admin-table-body');
+      tbody.innerHTML = '';
+
+      let regsFiltrados = registros.filter(r => {
+        const u = Object.values(usuariosCadastrados).find(x => x.id === r.userId);
+        if (!u) return false;
+        if (filialFiltro !== 'todas' && u.filial !== filialFiltro) return false;
+        if (userFiltro !== 'todos' && u.id !== userFiltro) return false;
+        return true;
+      }).sort((a, b) => b.data.localeCompare(a.data));
+
+      regsFiltrados.forEach(r => {
+        const u = Object.values(usuariosCadastrados).find(x => x.id === r.userId);
+        const j = calcularJornada(r);
+        const temFoto = r.auditoria && Object.keys(r.auditoria).length > 0;
+        const alertasDist = obterResumoAlertasDistancia(r);
+
+        const tr = document.createElement('tr');
+        tr.innerHTML = `
+          <td>${r.data.split('-').reverse().join('/')}</td>
+          <td><b>${r.nome}</b><br><span style="font-size:11px; color:#6b7280;">${NOMES_FILIAIS[u?.filial] || ''}</span></td>
+          <td>${r.entrada || '--:--'}</td>
+          <td>${r.pausa_inicio || '--:--'}</td>
+          <td>${r.pausa_retorno || '--:--'}</td>
+          <td>${r.saida || '--:--'}</td>
+          <td>${minutosDuracao(j.trabalhado)}</td>
+          <td class="${j.saldo >= 0 ? 'saldo-pos' : 'saldo-neg'}">${minutosParaHora(j.saldo)} ${r.justificativa ? `<br><span class="badge-feriado-tbl">${r.justificativa}</span>` : ''} ${alertasDist.length > 0 ? `<br><span class="badge-alerta-gps">⚠️ ${alertasDist.join(' | ')}</span>` : ''}</td>
+          <td style="display:flex; gap:5px; flex-wrap:wrap;">
+            ${usuarioLogado.perfil === 'admin' ? `<button class="btn-sec" style="padding: 6px 10px; font-size: 12px;" onclick="abrirModalEdicao('${r.id}')">✏️ Editar</button>` : ''}
+            ${temFoto ? `<button class="btn-blue" style="padding: 6px 10px; font-size: 12px;" onclick="abrirModalAuditoria('${r.id}')">📸 Foto/GPS</button>` : ''}
+          </td>
+        `;
+        tbody.appendChild(tr);
+      });
+
+      renderizarCalendario();
+    }
+
+    function renderizarCalendario() {
+      const mes = parseInt(document.getElementById('cal-mes').value);
+      const ano = parseInt(document.getElementById('cal-ano').value);
+      const userId = document.getElementById('cal-colaborador').value;
+      const filialFiltro = document.getElementById('filter-filial').value;
+
+      document.getElementById('cal-titulo').innerText = `📅 Calendário de Frequência — ${NOMES_FILIAIS[filialFiltro] || 'Todas as Filiais'}`;
+
+      const container = document.getElementById('calendar-container');
+      container.innerHTML = '';
+
+      const grid = document.createElement('div');
+      grid.className = 'calendar-grid';
+
+      const diasSemana = ['Dom', 'Seg', 'Ter', 'Qua', 'Qui', 'Sex', 'Sáb'];
+      diasSemana.forEach(d => {
+        const divName = document.createElement('div');
+        divName.className = 'calendar-day-name';
+        divName.innerText = d;
+        grid.appendChild(divName);
+      });
+
+      const primeiroDia = new Date(ano, mes, 1).getDay();
+      const totalDias = new Date(ano, mes + 1, 0).getDate();
+
+      for (let i = 0; i < primeiroDia; i++) {
+        const empty = document.createElement('div');
+        empty.className = 'calendar-day empty';
+        grid.appendChild(empty);
+      }
+
+      for (let dia = 1; dia <= totalDias; dia++) {
+        const dataIso = `${ano}-${String(mes + 1).padStart(2, '0')}-${String(dia).padStart(2, '0')}`;
+        const dayDiv = document.createElement('div');
+        dayDiv.className = 'calendar-day';
+
+        const numSpan = document.createElement('div');
+        numSpan.className = 'day-num';
+        numSpan.innerText = dia;
+        dayDiv.appendChild(numSpan);
+
+        const reg = registros.find(r => r.data === dataIso && r.userId === userId);
+        const nomeFeriado = obterFeriado(dataIso);
+        const dataObj = new Date(ano, mes, dia);
+        const dSemana = dataObj.getDay();
+
+        if (dSemana === 0 || nomeFeriado || (reg && reg.justificativa && reg.justificativa.toLowerCase().includes('feriado'))) {
+          dayDiv.classList.add('dia-vermelho');
+        }
+
+        if (reg) {
+          dayDiv.classList.add('tem-registro');
+          if (usuarioLogado.perfil === 'admin') {
+            dayDiv.onclick = () => abrirModalEdicao(reg.id);
+          }
+
+          const badge = document.createElement('div');
+          badge.className = 'cal-badge';
+          const j = calcularJornada(reg);
+
+          if (reg.justificativa && reg.justificativa.toLowerCase().includes('feriado')) {
+            badge.classList.add('feriado');
+            badge.innerText = `🎉 ${reg.justificativa}`;
+          } else if (reg.justificativa === 'Falta') {
+            badge.classList.add('falta');
+            badge.innerText = '❌ Falta';
+          } else if (j.trabalhado > 0) {
+            badge.classList.add('ok');
+            badge.innerText = `Trab: ${minutosDuracao(j.trabalhado)}`;
+          } else {
+            badge.classList.add('pendente');
+            badge.innerText = '⏳ Aberto';
+          }
+          dayDiv.appendChild(badge);
+        } else {
+          if (usuarioLogado.perfil === 'admin') {
+            dayDiv.onclick = () => abrirModalCriacao(dataIso, userId);
+          }
+          const badge = document.createElement('div');
+          badge.className = 'cal-badge folga';
+          badge.innerText = dSemana === 0 ? 'Domingo' : '+ Adicionar';
+          dayDiv.appendChild(badge);
+        }
+
+        grid.appendChild(dayDiv);
+      }
+
+      container.appendChild(grid);
+    }
+
+    function abrirModalEdicao(regId) {
+      const reg = registros.find(r => r.id === regId);
+      if (!reg) return;
+
+      document.getElementById('edit-id').value = reg.id;
+      document.getElementById('edit-data').value = reg.data;
+      document.getElementById('edit-entrada').value = reg.entrada || '';
+      document.getElementById('edit-pausa').value = reg.pausa_inicio || '';
+      document.getElementById('edit-retorno').value = reg.pausa_retorno || '';
+      document.getElementById('edit-saida').value = reg.saida || '';
+      document.getElementById('edit-justificativa').value = reg.justificativa || '';
+      document.getElementById('edit-info').innerText = `Editando registro de: ${reg.nome}`;
+
+      document.getElementById('edit-modal').classList.remove('hidden');
+    }
+
+    function abrirModalCriacao(dataIso, userId) {
+      const user = Object.values(usuariosCadastrados).find(u => u.id === userId);
+      if (!user) return;
+
+      const docId = `${dataIso}_${userId}`;
+      document.getElementById('edit-id').value = docId;
+      document.getElementById('edit-data').value = dataIso;
+      document.getElementById('edit-entrada').value = '08:00';
+      document.getElementById('edit-pausa').value = '12:00';
+      document.getElementById('edit-retorno').value = '14:00';
+      document.getElementById('edit-saida').value = '18:00';
+      document.getElementById('edit-justificativa').value = 'Trabalho normal';
+      document.getElementById('edit-info').innerText = `Criando registro para: ${user.nome} em ${dataIso.split('-').reverse().join('/')}`;
+
+      document.getElementById('edit-modal').classList.remove('hidden');
+    }
+
+    function fecharModal() {
+      document.getElementById('edit-modal').classList.add('hidden');
+    }
+
+    async function salvarEdicaoFirebase() {
+      const id = document.getElementById('edit-id').value;
+      const data = document.getElementById('edit-data').value;
+      const entrada = document.getElementById('edit-entrada').value;
+      const pausa = document.getElementById('edit-pausa').value;
+      const retorno = document.getElementById('edit-retorno').value;
+      const saida = document.getElementById('edit-saida').value;
+      const justificativa = document.getElementById('edit-justificativa').value;
+
+      let reg = registros.find(r => r.id === id);
+      const userId = id.split('_')[1];
+      const user = Object.values(usuariosCadastrados).find(u => u.id === userId);
+
+      if (!reg) {
+        reg = { id, userId, nome: user ? user.nome : 'Colaborador', filial: user ? user.filial : 'paragominas' };
+      }
+
+      reg.data = data;
+      reg.entrada = entrada;
+      reg.pausa_inicio = pausa;
+      reg.pausa_retorno = retorno;
+      reg.saida = saida;
+      reg.justificativa = justificativa;
+
+      await window.setDoc(window.doc(window.db, "registros_ponto", id), reg);
+
+      const idx = registros.findIndex(r => r.id === id);
+      if (idx >= 0) registros[idx] = reg;
+      else registros.push(reg);
+
+      alert('Registro atualizado com sucesso!');
+      fecharModal();
+      renderizarAdmin();
+    }
+
+    function marcarComoFeriadoNoModal() {
+      document.getElementById('edit-entrada').value = '';
+      document.getElementById('edit-pausa').value = '';
+      document.getElementById('edit-retorno').value = '';
+      document.getElementById('edit-saida').value = '';
+      document.getElementById('edit-justificativa').value = 'Feriado';
+    }
+
+    function marcarComoFaltaNoModal() {
+      document.getElementById('edit-entrada').value = '';
+      document.getElementById('edit-pausa').value = '';
+      document.getElementById('edit-retorno').value = '';
+      document.getElementById('edit-saida').value = '';
+      document.getElementById('edit-justificativa').value = 'Falta';
+    }
+
+    function abrirModalNovoFuncionario() {
+      document.getElementById('novo-func-nome').value = '';
+      document.getElementById('novo-func-id').value = '';
+      document.getElementById('novo-func-senha').value = '';
+      document.getElementById('novo-func-funcao').value = '';
+      document.getElementById('funcionario-modal').classList.remove('hidden');
+    }
+
+    function fecharModalNovoFuncionario() {
+      document.getElementById('funcionario-modal').classList.add('hidden');
+    }
+
+    async function salvarNovoFuncionario() {
+      const nome = document.getElementById('novo-func-nome').value.trim();
+      const idAcesso = document.getElementById('novo-func-id').value.trim();
+      const senha = document.getElementById('novo-func-senha').value.trim();
+      const filial = document.getElementById('novo-func-filial').value;
+      const funcao = document.getElementById('novo-func-funcao').value.trim();
+
+      if (!nome || !idAcesso || !senha) {
+        alert('Por favor, preencha Nome, ID e Senha.');
+        return;
+      }
+
+      const novoUser = {
+        idAcesso: idAcesso,
+        id: idAcesso,
+        nome: nome,
+        senha: senha,
+        perfil: 'colaborador',
+        filial: filial,
+        filialNome: NOMES_FILIAIS[filial] || filial,
+        funcao: funcao || 'Colaborador'
+      };
+
+      await window.setDoc(window.doc(window.db, "usuarios_zimo", idAcesso), novoUser);
+      usuariosCadastrados[idAcesso] = novoUser;
+
+      alert('Funcionário cadastrado com sucesso!');
+      fecharModalNovoFuncionario();
+      atualizarFiltroColaboradores();
+      renderizarAdmin();
+    }
+
+    function exportarCSV() {
+      let csv = 'Data;Colaborador;Filial;Entrada;Pausa;Retorno;Saida;Trabalhado;Saldo;Justificativa;Link_GPS_Entrada;Status_Raio_Entrada\n';
+      registros.forEach(r => {
+        const u = Object.values(usuariosCadastrados).find(x => x.id === r.userId);
+        const j = calcularJornada(r);
+        const linkGps = r.auditoria?.entrada?.linkMapa || '';
+        const statusRaio = r.auditoria?.entrada?.alertaDistancia || '';
+        csv += `${r.data};${r.nome};${u?.filial || ''};${r.entrada || ''};${r.pausa_inicio || ''};${r.pausa_retorno || ''};${r.saida || ''};${j.trabalhado};${j.saldo};${r.justificativa || ''};${linkGps};${statusRaio}\n`;
+      });
+
+      const blob = new Blob(["\ufeff" + csv], { type: 'text/csv;charset=utf-8;' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = `relatorio_zimo_${getHojeISO()}.csv`;
+      a.click();
+    }
+
+    function fazerLoginPorId() {
+      const idDigitado = document.getElementById('login-id').value.trim();
+      const senhaDigitada = document.getElementById('login-senha').value.trim();
+      const user = usuariosCadastrados[idDigitado];
+
+      if (user && user.senha === senhaDigitada) {
+        usuarioLogado = user;
+        document.getElementById('login-screen').classList.add('hidden');
+        document.getElementById('app-screen').classList.remove('hidden');
+        document.getElementById('user-greeting-text').innerText = `ZIMO — ${user.nome} (${user.perfil.toUpperCase()})`;
+        document.getElementById('today-date').innerText = getHojeISO().split('-').reverse().join('/');
+
+        document.getElementById('cal-mes').value = new Date().getMonth();
+        document.getElementById('cal-ano').value = new Date().getFullYear();
+
+        carregarTodosRegistros().then(() => {
+          if (user.perfil === 'admin' || user.perfil === 'visualizador') {
+            document.getElementById('admin-panel').classList.remove('hidden');
+
+            if (user.perfil === 'visualizador') {
+              document.getElementById('colaborador-panel').classList.add('hidden');
+              document.getElementById('cal-aviso-edicao').classList.add('hidden');
+            } else {
+              document.getElementById('colaborador-panel').classList.remove('hidden');
+              document.getElementById('cal-aviso-edicao').classList.remove('hidden');
+              atualizarTelaUsuario();
+            }
+
+            atualizarFiltroColaboradores();
+            renderizarAdmin();
+          } else {
+            document.getElementById('admin-panel').classList.add('hidden');
+            document.getElementById('colaborador-panel').classList.remove('hidden');
+            atualizarTelaUsuario();
+          }
+        });
+      } else {
+        alert('ID ou senha incorretos! Verifique os dados digitados.');
+      }
+    }
+
+    function sair() {
+      usuarioLogado = null;
+      fecharModalCamera();
+      document.getElementById('app-screen').classList.add('hidden');
+      document.getElementById('login-screen').classList.remove('hidden');
+      document.getElementById('login-id').value = '';
+      document.getElementById('login-senha').value = '';
+      document.getElementById('login-nome-detectado').innerText = '';
+    }
+  </script>
+</body>
+
+</html>
