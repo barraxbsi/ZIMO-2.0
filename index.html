@@ -638,7 +638,7 @@
         </div>
         <div id="meu-resumo-hoje"></div>
 
-      <div id="meu-historico-bloco" style="margin-top: 30px;">
+        <div id="meu-historico-bloco" style="margin-top: 30px;">
           <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px;">
             <h4 style="margin: 0;">📋 Meu Histórico de Registros (Todos os Dias)</h4>
             <button type="button" id="btn-toggle-meu-historico" class="btn-sec" style="padding: 7px 12px; font-size: 12px;"
@@ -661,6 +661,7 @@
             </table>
           </div>
         </div>
+      </div>
 
       <!-- PAINEL ADMINISTRATIVO & GESTÃO (ADMIN / DONO EMPRESA / PATROA) -->
       <div id="admin-panel" class="card hidden">
@@ -736,24 +737,30 @@
           <div id="calendar-container"></div>
         </div>
 
-        <div style="overflow-x: auto; margin-top: 20px;">
-          <h4 id="tabela-titulo">Histórico Geral em Tabela</h4>
-          <table>
-            <thead>
-              <tr>
-                <th>Data</th>
-                <th>Colaborador (Empresa / Filial)</th>
-                <th>Entrada</th>
-                <th>Início Pausa</th>
-                <th>Retorno Pausa</th>
-                <th>Saída</th>
-                <th>Trabalhado</th>
-                <th>Saldo Dia</th>
-                <th id="th-acoes-adm">Ações (ADM)</th>
-              </tr>
-            </thead>
-            <tbody id="admin-table-body"></tbody>
-          </table>
+        <div style="margin-top: 20px;">
+          <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px;">
+            <h4 id="tabela-titulo" style="margin: 0;">Histórico Geral em Tabela</h4>
+            <button type="button" id="btn-toggle-historico-adm" class="btn-sec" style="padding: 7px 12px; font-size: 12px;"
+              onclick="alternarHistoricoAdmin()">🙈 Ocultar Histórico</button>
+          </div>
+          <div id="admin-historico-conteudo" style="overflow-x: auto; margin-top: 10px;">
+            <table>
+              <thead>
+                <tr>
+                  <th>Data</th>
+                  <th>Colaborador (Empresa / Filial)</th>
+                  <th>Entrada</th>
+                  <th>Início Pausa</th>
+                  <th>Retorno Pausa</th>
+                  <th>Saída</th>
+                  <th>Trabalhado</th>
+                  <th>Saldo Dia</th>
+                  <th id="th-acoes-adm">Ações (ADM)</th>
+                </tr>
+              </thead>
+              <tbody id="admin-table-body"></tbody>
+            </table>
+          </div>
         </div>
       </div>
     </div>
@@ -870,6 +877,46 @@
     let tipoPontoPendente = null;
     let streamCameraAtual = null;
     let coordsAtuais = null;
+
+    function chaveHistoricoStorage(tipo) {
+      const uid = usuarioLogado ? (usuarioLogado.id || usuarioLogado.idAcesso || 'padrao') : 'padrao';
+      return `zimo_ocultar_${tipo}_${uid}`;
+    }
+
+    function aplicarEstadoVisualHistorico(tipo, oculto) {
+      if (tipo === 'meu') {
+        const conteudo = document.getElementById('meu-historico-conteudo');
+        const resumo = document.getElementById('meu-resumo-hoje');
+        const btn = document.getElementById('btn-toggle-meu-historico');
+        if (conteudo) conteudo.classList.toggle('hidden', oculto);
+        if (resumo) resumo.classList.toggle('hidden', oculto);
+        if (btn) btn.innerText = oculto ? '👁️ Mostrar Histórico' : '🙈 Ocultar Histórico';
+      } else if (tipo === 'adm') {
+        const conteudo = document.getElementById('admin-historico-conteudo');
+        const btn = document.getElementById('btn-toggle-historico-adm');
+        if (conteudo) conteudo.classList.toggle('hidden', oculto);
+        if (btn) btn.innerText = oculto ? '👁️ Mostrar Histórico' : '🙈 Ocultar Histórico';
+      }
+    }
+
+    function alternarMeuHistorico() {
+      const chave = chaveHistoricoStorage('meu');
+      const novoEstado = localStorage.getItem(chave) !== '1';
+      localStorage.setItem(chave, novoEstado ? '1' : '0');
+      aplicarEstadoVisualHistorico('meu', novoEstado);
+    }
+
+    function alternarHistoricoAdmin() {
+      const chave = chaveHistoricoStorage('adm');
+      const novoEstado = localStorage.getItem(chave) !== '1';
+      localStorage.setItem(chave, novoEstado ? '1' : '0');
+      aplicarEstadoVisualHistorico('adm', novoEstado);
+    }
+
+    function aplicarPreferenciaHistorico() {
+      aplicarEstadoVisualHistorico('meu', localStorage.getItem(chaveHistoricoStorage('meu')) === '1');
+      aplicarEstadoVisualHistorico('adm', localStorage.getItem(chaveHistoricoStorage('adm')) === '1');
+    }
 
     function ehDonoEmpresa() {
       return usuarioLogado && usuarioLogado.perfil === 'dono_empresa';
@@ -2225,6 +2272,7 @@
 
       if (user && user.senha === senhaDigitada) {
         usuarioLogado = user;
+        aplicarPreferenciaHistorico();
         document.getElementById('login-screen').classList.add('hidden');
         document.getElementById('app-screen').classList.remove('hidden');
 
