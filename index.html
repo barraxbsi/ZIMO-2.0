@@ -44,7 +44,9 @@
       margin-bottom: 20px;
     }
 
-    h1, h2, h3 {
+    h1,
+    h2,
+    h3 {
       margin-top: 0;
       color: var(--primary);
     }
@@ -70,7 +72,8 @@
       font-weight: 600;
     }
 
-    input, select {
+    input,
+    select {
       width: 100%;
       padding: 12px;
       margin: 8px 0 16px;
@@ -90,13 +93,34 @@
       font-size: 14px;
     }
 
-    button:hover { opacity: 0.9; }
-    button.btn-sec { background: #4b5563; }
-    button.btn-green { background: var(--green); }
-    button.btn-orange { background: var(--orange); }
-    button.btn-red { background: var(--red); }
-    button.btn-blue { background: #0284c7; }
-    button:disabled { background: #9ca3af; cursor: not-allowed; }
+    button:hover {
+      opacity: 0.9;
+    }
+
+    button.btn-sec {
+      background: #4b5563;
+    }
+
+    button.btn-green {
+      background: var(--green);
+    }
+
+    button.btn-orange {
+      background: var(--orange);
+    }
+
+    button.btn-red {
+      background: var(--red);
+    }
+
+    button.btn-blue {
+      background: #0284c7;
+    }
+
+    button:disabled {
+      background: #9ca3af;
+      cursor: not-allowed;
+    }
 
     .topbar {
       display: flex;
@@ -144,7 +168,8 @@
       font-size: 14px;
     }
 
-    th, td {
+    th,
+    td {
       border-bottom: 1px solid #e5e7eb;
       padding: 12px 10px;
       text-align: left;
@@ -155,8 +180,15 @@
       font-weight: 600;
     }
 
-    .saldo-pos { color: var(--green); font-weight: bold; }
-    .saldo-neg { color: var(--red); font-weight: bold; }
+    .saldo-pos {
+      color: var(--green);
+      font-weight: bold;
+    }
+
+    .saldo-neg {
+      color: var(--red);
+      font-weight: bold;
+    }
 
     .badge-feriado-tbl {
       display: inline-block;
@@ -233,12 +265,34 @@
       transition: 0.2s;
     }
 
-    .calendar-day.empty { background: transparent; border: none; }
-    .calendar-day.dia-vermelho { background: #fef2f2; border: 1.5px solid #f87171; }
-    .calendar-day.tem-registro { cursor: pointer; }
-    .calendar-day.tem-registro:hover { border-color: var(--primary); background: #eff6ff; }
-    .calendar-day .day-num { font-weight: bold; color: #1f2937; font-size: 13px; }
-    .calendar-day.dia-vermelho .day-num { color: var(--red); }
+    .calendar-day.empty {
+      background: transparent;
+      border: none;
+    }
+
+    .calendar-day.dia-vermelho {
+      background: #fef2f2;
+      border: 1.5px solid #f87171;
+    }
+
+    .calendar-day.tem-registro {
+      cursor: pointer;
+    }
+
+    .calendar-day.tem-registro:hover {
+      border-color: var(--primary);
+      background: #eff6ff;
+    }
+
+    .calendar-day .day-num {
+      font-weight: bold;
+      color: #1f2937;
+      font-size: 13px;
+    }
+
+    .calendar-day.dia-vermelho .day-num {
+      color: var(--red);
+    }
 
     .cal-badge {
       font-size: 10px;
@@ -250,13 +304,30 @@
       word-break: break-word;
     }
 
-    .cal-badge.ok { background: var(--green); }
-    .cal-badge.pendente { background: var(--orange); }
-    .cal-badge.falta { background: var(--red); }
-    .cal-badge.feriado { background: #dc2626; font-weight: bold; }
-    .cal-badge.folga { background: #9ca3af; }
+    .cal-badge.ok {
+      background: var(--green);
+    }
 
-    .hidden { display: none !important; }
+    .cal-badge.pendente {
+      background: var(--orange);
+    }
+
+    .cal-badge.falta {
+      background: var(--red);
+    }
+
+    .cal-badge.feriado {
+      background: #dc2626;
+      font-weight: bold;
+    }
+
+    .cal-badge.folga {
+      background: #9ca3af;
+    }
+
+    .hidden {
+      display: none !important;
+    }
 
     .modal {
       position: fixed;
@@ -275,7 +346,7 @@
       background: white;
       padding: 25px;
       border-radius: 10px;
-      width: 480px;
+      width: 460px;
       max-width: 95%;
       max-height: 90vh;
       overflow-y: auto;
@@ -337,6 +408,7 @@
       margin-bottom: 8px;
       background: #f9fafb;
       font-size: 13px;
+      gap: 8px;
     }
 
     .subcard-dono {
@@ -381,12 +453,6 @@
     window.storageRef = ref;
     window.uploadString = uploadString;
     window.getDownloadURL = getDownloadURL;
-
-    if ("serviceWorker" in navigator) {
-      window.addEventListener("load", () => {
-        navigator.serviceWorker.register("/sw.js").catch(() => {});
-      });
-    }
 
     window.inicializarSistemaZimo();
   </script>
@@ -457,11 +523,11 @@
     </div>
   </div>
 
-  <!-- MODAL DE CADASTRO DE EMPRESA / CNPJ + ACESSO DO DONO (EXCLUSIVO SUPER ADM) -->
+  <!-- MODAL DE CADASTRO DE EMPRESA / CNPJ + ACESSO DO DONO (EXCLUSIVO ADM) -->
   <div id="empresa-modal" class="modal hidden">
     <div class="modal-content">
       <h3>🏢 Cadastrar Empresa & Acesso do Dono</h3>
-      <p style="font-size: 13px; color: #4b5563;">Cadastre o CNPJ e crie o login exclusivo para o dono gerenciar apenas os funcionários desta empresa:</p>
+      <p style="font-size: 13px; color: #4b5563;">Cadastre o CNPJ e libere um login exclusivo para o dono gerenciar apenas os funcionários desta empresa:</p>
 
       <label>CNPJ:</label>
       <input type="text" id="nova-emp-cnpj" placeholder="00.000.000/0001-00" maxlength="18" oninput="mascaraCNPJ(this)">
@@ -482,7 +548,7 @@
 
       <div class="subcard-dono">
         <strong style="color: var(--primary); font-size: 14px;">🔑 Login do Dono / Gestor da Empresa</strong>
-        <p style="font-size: 12px; color: #4b5563; margin: 4px 0 10px;">Com este ID e senha, o dono só verá e cadastrará funcionários vinculados a este CNPJ.</p>
+        <p style="font-size: 12px; color: #4b5563; margin: 4px 0 10px;">Com este ID e senha, o dono verá e cadastrará apenas os funcionários deste CNPJ.</p>
 
         <label>Nome do Dono / Responsável:</label>
         <input type="text" id="nova-emp-dono-nome" placeholder="Ex: Carlos Eduardo">
@@ -502,80 +568,6 @@
       <hr style="border: 0; border-top: 1px solid #e5e7eb; margin: 15px 0;">
       <h4 style="margin-bottom: 10px; font-size: 14px; color: #374151;">Empresas Cadastradas</h4>
       <div id="lista-empresas-cadastradas"></div>
-    </div>
-  </div>
-
-  <!-- MODAL DE CADASTRO DE NOVO FUNCIONÁRIO -->
-  <div id="funcionario-modal" class="modal hidden">
-    <div class="modal-content">
-      <h3>👤 Cadastrar Novo Funcionário</h3>
-      <p style="font-size: 13px; color: #4b5563;">Preencha os dados do colaborador:</p>
-
-      <label>Nome Completo:</label>
-      <input type="text" id="novo-func-nome" placeholder="Ex: João da Silva">
-
-      <label>ID Numérico de Acesso:</label>
-      <input type="text" id="novo-func-id" placeholder="Ex: 440" pattern="[0-9]*" inputmode="numeric">
-
-      <label>Senha Inicial:</label>
-      <input type="password" id="novo-func-senha" placeholder="Digite uma senha">
-
-      <div id="grupo-select-empresa-func">
-        <label>Empresa / CNPJ:</label>
-        <select id="novo-func-empresa">
-          <option value="">Sem empresa vinculada</option>
-        </select>
-      </div>
-
-      <label>Unidade / Filial:</label>
-      <select id="novo-func-filial">
-        <option value="paragominas">Paragominas (Filial)</option>
-        <option value="belem">Belém (Matriz)</option>
-        <option value="maraba">Marabá (Filial)</option>
-      </select>
-
-      <label>Função / Cargo:</label>
-      <input type="text" id="novo-func-funcao" placeholder="Ex: Motorista / Auxiliar">
-
-      <div style="display: flex; gap: 10px; justify-content: flex-end; margin-top: 15px;">
-        <button class="btn-sec" onclick="fecharModalNovoFuncionario()">Cancelar</button>
-        <button class="btn-green" onclick="salvarNovoFuncionario()">Salvar Cadastro</button>
-      </div>
-    </div>
-  </div>
-
-  <!-- MODAL DE EDIÇÃO DE PONTO -->
-  <div id="edit-modal" class="modal hidden">
-    <div class="modal-content">
-      <h3>Editar / Lançar Registro</h3>
-      <p id="edit-info" style="font-size: 13px; color: #4b5563;"></p>
-      <input type="hidden" id="edit-id">
-
-      <label>Data:</label>
-      <input type="date" id="edit-data">
-
-      <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-bottom: 12px;">
-        <button type="button" class="btn-blue" style="padding: 10px 8px; font-size: 13px;"
-          onclick="marcarComoFeriadoNoModal()">🎉 Marcar Feriado</button>
-        <button type="button" class="btn-red" style="padding: 10px 8px; font-size: 13px;"
-          onclick="marcarComoFaltaNoModal()">❌ Marcar Falta</button>
-      </div>
-
-      <label>Entrada (HH:MM):</label>
-      <input type="time" id="edit-entrada">
-      <label>Início Pausa (HH:MM):</label>
-      <input type="time" id="edit-pausa">
-      <label>Retorno Pausa (HH:MM):</label>
-      <input type="time" id="edit-retorno">
-      <label>Saída (HH:MM):</label>
-      <input type="time" id="edit-saida">
-      <label>Justificativa / Motivo:</label>
-      <input type="text" id="edit-justificativa" placeholder="Ex: Trabalho normal, Falta ou Feriado">
-
-      <div style="display: flex; gap: 10px; justify-content: flex-end; margin-top: 15px;">
-        <button class="btn-sec" onclick="fecharModal()">Cancelar</button>
-        <button class="btn-green" onclick="salvarEdicaoFirebase()">Salvar Alterações</button>
-      </div>
     </div>
   </div>
 
@@ -667,26 +659,28 @@
         </div>
       </div>
 
-      <!-- PAINEL ADMINISTRATIVO & GESTÃO (SUPER ADM / DONO EMPRESA / VISUALIZADOR) -->
+      <!-- PAINEL ADMINISTRATIVO & GESTÃO (ADMIN / DONO EMPRESA / PATROA) -->
       <div id="admin-panel" class="card hidden">
         <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px;">
           <h3 id="painel-adm-titulo">ZIMO - Painel & Banco de Horas (Seg-Sex: 08h | Sáb: 04h | Feriados: 00h)</h3>
           <div style="display: flex; gap: 8px; flex-wrap: wrap;">
             <button id="btn-nova-empresa" class="btn-sec" onclick="abrirModalEmpresa()">🏢 Cadastrar Empresa (CNPJ)</button>
-            <button id="btn-novo-funcionario" class="btn-blue" onclick="abrirModalNovoFuncionario()">👤 Cadastrar Funcionário</button>
-            <button id="btn-feriado-geral" class="btn-sec" onclick="abrirModalFeriadoGeral()">🎉 Lançar Feriado Geral</button>
+            <button id="btn-novo-funcionario" class="btn-blue" onclick="abrirModalNovoFuncionario()">👤 Cadastrar
+              Funcionário</button>
+            <button id="btn-feriado-geral" class="btn-sec" onclick="abrirModalFeriadoGeral()">🎉 Lançar Feriado
+              Geral</button>
             <button class="btn-green" onclick="exportarCSV()">📥 Baixar Relatório (CSV)</button>
           </div>
         </div>
 
         <div style="margin-top: 15px; display: flex; gap: 15px; flex-wrap: wrap;">
-          <div id="grupo-filtro-empresa" style="flex: 1; min-width: 200px;">
+          <div id="grupo-filtro-empresa" style="flex: 1; min-width: 220px;">
             <label>Filtrar por Empresa (CNPJ):</label>
             <select id="filter-empresa" onchange="atualizarFiltroColaboradores(); renderizarAdmin();">
               <option value="todas">Todas as Empresas</option>
             </select>
           </div>
-          <div style="flex: 1; min-width: 200px;">
+          <div style="flex: 1; min-width: 220px;">
             <label>Filtrar por Filial (Unidade):</label>
             <select id="filter-filial" onchange="atualizarFiltroColaboradores(); renderizarAdmin();">
               <option value="todas">Todas as Filiais</option>
@@ -695,10 +689,10 @@
               <option value="maraba">Marabá (Filial)</option>
             </select>
           </div>
-          <div style="flex: 1; min-width: 200px;">
+          <div style="flex: 1; min-width: 220px;">
             <label>Filtrar por Colaborador:</label>
             <select id="filter-user" onchange="renderizarAdmin()">
-              <option value="todos">Todos da Seleção</option>
+              <option value="todos">Todos da Filial Selecionada</option>
             </select>
           </div>
         </div>
@@ -762,10 +756,85 @@
     </div>
   </div>
 
+  <!-- MODAL DE CADASTRO DE NOVO FUNCIONÁRIO -->
+  <div id="funcionario-modal" class="modal hidden">
+    <div class="modal-content">
+      <h3>👤 Cadastrar Novo Funcionário</h3>
+      <p style="font-size: 13px; color: #4b5563;">Preencha os dados do novo colaborador no ZIMO:</p>
+
+      <label>Nome Completo:</label>
+      <input type="text" id="novo-func-nome" placeholder="Ex: João da Silva">
+
+      <label>ID Numérico de Acesso:</label>
+      <input type="text" id="novo-func-id" placeholder="Ex: 04" pattern="[0-9]*" inputmode="numeric">
+
+      <label>Senha Inicial:</label>
+      <input type="password" id="novo-func-senha" placeholder="Digite uma senha">
+
+      <div id="grupo-select-empresa-func">
+        <label>Empresa / CNPJ:</label>
+        <select id="novo-func-empresa">
+          <option value="">Sem empresa vinculada</option>
+        </select>
+      </div>
+
+      <label>Unidade / Filial:</label>
+      <select id="novo-func-filial">
+        <option value="belem">Belém (Matriz)</option>
+        <option value="paragominas">Paragominas (Filial)</option>
+        <option value="maraba">Marabá (Filial)</option>
+      </select>
+
+      <label>Função / Cargo:</label>
+      <input type="text" id="novo-func-funcao" placeholder="Ex: Técnico de Suporte">
+
+      <div style="display: flex; gap: 10px; justify-content: flex-end; margin-top: 15px;">
+        <button class="btn-sec" onclick="fecharModalNovoFuncionario()">Cancelar</button>
+        <button class="btn-green" onclick="salvarNovoFuncionario()">Salvar Cadastro</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL DE EDIÇÃO DE PONTO -->
+  <div id="edit-modal" class="modal hidden">
+    <div class="modal-content">
+      <h3>Editar / Lançar Registro</h3>
+      <p id="edit-info" style="font-size: 13px; color: #4b5563;"></p>
+      <input type="hidden" id="edit-id">
+
+      <label>Data:</label>
+      <input type="date" id="edit-data">
+
+      <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-bottom: 12px;">
+        <button type="button" class="btn-blue" style="padding: 10px 8px; font-size: 13px;"
+          onclick="marcarComoFeriadoNoModal()">🎉 Marcar Feriado</button>
+        <button type="button" class="btn-red" style="padding: 10px 8px; font-size: 13px;"
+          onclick="marcarComoFaltaNoModal()">❌ Marcar Falta</button>
+      </div>
+
+      <label>Entrada (HH:MM):</label>
+      <input type="time" id="edit-entrada">
+      <label>Início Pausa (HH:MM):</label>
+      <input type="time" id="edit-pausa">
+      <label>Retorno Pausa (HH:MM):</label>
+      <input type="time" id="edit-retorno">
+      <label>Saída (HH:MM):</label>
+      <input type="time" id="edit-saida">
+      <label>Justificativa / Motivo:</label>
+      <input type="text" id="edit-justificativa" placeholder="Ex: Trabalho normal, Falta ou Feriado">
+
+      <div style="display: flex; gap: 10px; justify-content: flex-end; margin-top: 15px;">
+        <button class="btn-sec" onclick="fecharModal()">Cancelar</button>
+        <button class="btn-green" onclick="salvarEdicaoFirebase()">Salvar Alterações</button>
+      </div>
+    </div>
+  </div>
+
   <script>
     const JORNADA_SEMANA_MINUTOS = 480;
     const JORNADA_SABADO_MINUTOS = 240;
 
+    // Cerca-eletrônica por filial (raio em metros)
     const FILIAIS_GEO = {
       paragominas: {
         nome: 'Paragominas - Av. das Castanheiras, Qd 43, Juparanã',
@@ -775,11 +844,6 @@
       }
     };
 
-    // Perfis:
-    // 'admin'        -> Super ADM (você): vê tudo, cadastra empresas + donos, funcionários e edita tudo
-    // 'dono_empresa' -> Dono da empresa: vê/cadastra/edita APENAS os funcionários do seu próprio empresaCnpj
-    // 'visualizador' -> Patroa/Gestão: vê tudo sem editar
-    // 'colaborador'  -> Funcionário comum: bate ponto e vê só os próprios registros
     let usuariosCadastrados = {
       '31215711': { id: 'wagner', nome: 'Wagner Barral', senha: '3121', perfil: 'admin', filial: 'paragominas', filialNome: 'Administração Geral', funcao: 'Administrador / Operacional', empresaCnpj: '' },
       '5710': { id: 'patroa', nome: 'Patroa / Gestão', senha: '2811', perfil: 'visualizador', filial: 'todas', filialNome: 'Gestão Geral', funcao: 'Gestora', empresaCnpj: '' },
@@ -822,6 +886,31 @@
       campo.value = v;
     }
 
+    function obterNomeExibicaoRegistro(r) {
+      const direto = r.nome || r.usuarioNome || r.colaborador || r.funcionario;
+      if (direto && String(direto).trim() !== '' && direto !== 'undefined') {
+        return String(direto).trim();
+      }
+      const userIdRef = r.userId || r.usuarioId;
+      const encontrado = Object.values(usuariosCadastrados).find(
+        u => u.id === userIdRef || u.idAcesso === userIdRef
+      );
+      if (encontrado && encontrado.nome) {
+        return encontrado.nome;
+      }
+      if (userIdRef && String(userIdRef).trim() !== '' && userIdRef !== 'undefined') {
+        return String(userIdRef).trim();
+      }
+      return 'Colaborador';
+    }
+
+    function obterEmpresaDoRegistro(r) {
+      const userIdRef = r.userId || r.usuarioId;
+      const userObj = Object.values(usuariosCadastrados).find(u => u.id === userIdRef || u.idAcesso === userIdRef);
+      const cnpj = r.empresaCnpj || userObj?.empresaCnpj || '';
+      return empresasCadastradas[cnpj] || null;
+    }
+
     function calcularDistanciaMetros(lat1, lon1, lat2, lon2) {
       const R = 6371000;
       const dLat = (lat2 - lat1) * Math.PI / 180;
@@ -837,10 +926,18 @@
     function avaliarLocalizacaoFilial(filial, lat, lng) {
       const config = FILIAIS_GEO[filial];
       if (!config) {
-        return { temRegra: false, dentroDoRaio: true, distanciaMetros: null, raioMetros: null, alertaTexto: null };
+        return {
+          temRegra: false,
+          dentroDoRaio: true,
+          distanciaMetros: null,
+          raioMetros: null,
+          alertaTexto: null
+        };
       }
+
       const dist = calcularDistanciaMetros(lat, lng, config.lat, config.lng);
       const dentro = dist <= config.raioMetros;
+
       return {
         temRegra: true,
         dentroDoRaio: dentro,
@@ -854,10 +951,12 @@
 
     function obterListaTrabalhadores(filialFiltro = 'todas', empresaFiltro = 'todas') {
       const cnpjEfetivo = ehDonoEmpresa() ? usuarioLogado.empresaCnpj : empresaFiltro;
-      return Object.values(usuariosCadastrados).filter(u => {
-        if (u.perfil === 'visualizador' || u.perfil === 'dono_empresa') return false;
+      const trabs = Object.values(usuariosCadastrados).filter(
+        u => u.perfil !== 'visualizador' && u.perfil !== 'dono_empresa'
+      );
+      return trabs.filter(u => {
         const matchFilial = filialFiltro === 'todas' || u.filial === filialFiltro || u.filial === 'todas';
-        const matchEmpresa = cnpjEfetivo === 'todas' || u.empresaCnpj === cnpjEfetivo;
+        const matchEmpresa = cnpjEfetivo === 'todas' || (u.empresaCnpj || '') === cnpjEfetivo;
         return matchFilial && matchEmpresa;
       });
     }
@@ -913,7 +1012,9 @@
         const resp = await fetch(`https://brasilapi.com.br/api/feriados/v1/${ano}`);
         if (resp.ok) {
           const dados = await resp.json();
-          dados.forEach(item => { feriadosBrasil[item.date] = item.name; });
+          dados.forEach(item => {
+            feriadosBrasil[item.date] = item.name;
+          });
           if (usuarioLogado && usuarioLogado.perfil !== 'colaborador') {
             renderizarAdmin();
           }
@@ -924,8 +1025,11 @@
     }
 
     function obterFeriado(dataIso) {
-      const ano = parseInt(dataIso.split('-')[0]);
-      if (!feriadosBrasil[`${ano}-01-01`]) gerarFeriadosNacionaisLocais(ano);
+      if (!dataIso) return null;
+      const ano = parseInt(dataIso.split('-')[0], 10);
+      if (!feriadosBrasil[`${ano}-01-01`]) {
+        gerarFeriadosNacionaisLocais(ano);
+      }
       return feriadosBrasil[dataIso] || null;
     }
 
@@ -941,8 +1045,8 @@
 
     setInterval(() => {
       const agora = new Date();
-      const clockEl = document.getElementById('live-clock');
-      if (clockEl) clockEl.innerText = agora.toLocaleTimeString('pt-BR');
+      const el = document.getElementById('live-clock');
+      if (el) el.innerText = agora.toLocaleTimeString('pt-BR');
     }, 1000);
 
     function getHojeISO() {
@@ -956,7 +1060,12 @@
     function verificarIdEmTempoReal() {
       const idDigitado = document.getElementById('login-id').value.trim();
       const spanNome = document.getElementById('login-nome-detectado');
-      if (idDigitado === "") { spanNome.innerText = ""; return; }
+
+      if (idDigitado === "") {
+        spanNome.innerText = "";
+        return;
+      }
+
       const user = usuariosCadastrados[idDigitado];
       if (user) {
         spanNome.innerText = `👋 Olá, ${user.nome}!`;
@@ -965,72 +1074,6 @@
         spanNome.innerText = "❌ ID não encontrado";
         spanNome.style.color = "var(--red)";
       }
-    }
-
-    function fazerLoginPorId() {
-      const idAcesso = document.getElementById('login-id').value.trim();
-      const senha = document.getElementById('login-senha').value;
-      const user = usuariosCadastrados[idAcesso];
-
-      if (!user || user.senha !== senha) {
-        alert("ID de acesso ou senha inválidos.");
-        return;
-      }
-
-      usuarioLogado = { ...user, idAcesso };
-      document.getElementById('login-screen').classList.add('hidden');
-      document.getElementById('app-screen').classList.remove('hidden');
-
-      const empObj = user.empresaCnpj ? empresasCadastradas[user.empresaCnpj] : null;
-      const empInfo = empObj
-        ? ` | ${empObj.nomeFantasia || empObj.razaoSocial} (${empObj.cnpjFormatado})`
-        : '';
-
-      document.getElementById('user-greeting-text').innerText =
-        `ZIMO - ${user.nome}${empInfo}`;
-
-      const hojeEl = document.getElementById('today-date');
-      if (hojeEl) hojeEl.innerText = new Date().toLocaleDateString('pt-BR');
-
-      if (user.perfil === 'admin' || user.perfil === 'visualizador' || user.perfil === 'dono_empresa') {
-        document.getElementById('colaborador-panel').classList.add('hidden');
-        document.getElementById('admin-panel').classList.remove('hidden');
-
-        const isSuperAdmin = user.perfil === 'admin';
-        const isDono = user.perfil === 'dono_empresa';
-        const isVis = user.perfil === 'visualizador';
-
-        // Só o Super ADM (você) cadastra empresas e vê o filtro global de empresas
-        document.getElementById('btn-nova-empresa').classList.toggle('hidden', !isSuperAdmin);
-        document.getElementById('grupo-filtro-empresa').classList.toggle('hidden', isDono);
-
-        // Super ADM e Dono da Empresa podem cadastrar funcionários da sua empresa e lançar feriados
-        document.getElementById('btn-novo-funcionario').classList.toggle('hidden', isVis);
-        document.getElementById('btn-feriado-geral').classList.toggle('hidden', isVis);
-
-        document.getElementById('painel-adm-titulo').innerText = isDono && empObj
-          ? `ZIMO - Painel da Empresa: ${empObj.razaoSocial} (${empObj.cnpjFormatado})`
-          : 'ZIMO - Painel & Banco de Horas (Seg-Sex: 08h | Sáb: 04h | Feriados: 00h)';
-
-        atualizarSelectsEmpresas();
-        if (isDono && user.empresaCnpj) {
-          document.getElementById('filter-empresa').value = user.empresaCnpj;
-        }
-        atualizarFiltroColaboradores();
-        renderizarAdmin();
-      } else {
-        document.getElementById('admin-panel').classList.add('hidden');
-        document.getElementById('colaborador-panel').classList.remove('hidden');
-        atualizarTelaUsuario();
-      }
-    }
-
-    function sair() {
-      fecharModalCamera();
-      usuarioLogado = null;
-      document.getElementById('login-senha').value = "";
-      document.getElementById('app-screen').classList.add('hidden');
-      document.getElementById('login-screen').classList.remove('hidden');
     }
 
     async function inicializarSistemaZimo() {
@@ -1072,35 +1115,10 @@
       }
     }
 
-    async function carregarTodosRegistros() {
-      try {
-        const querySnapshot = await window.getDocs(window.collection(window.db, "registros_ponto"));
-        registros = [];
-        querySnapshot.forEach((doc) => { registros.push(doc.data()); });
-
-        if (registros.length === 0) {
-          await popularDadosPlanilhaNovembro();
-        }
-
-        if (usuarioLogado) {
-          if (usuarioLogado.perfil !== 'colaborador') {
-            atualizarSelectsEmpresas();
-            atualizarFiltroColaboradores();
-            renderizarAdmin();
-          } else {
-            atualizarTelaUsuario();
-          }
-        }
-      } catch (e) {
-        console.error("Erro ao carregar do Firebase:", e);
-      }
-    }
-
     function atualizarSelectsEmpresas() {
       const filterEmp = document.getElementById('filter-empresa');
       const novoFuncEmp = document.getElementById('novo-func-empresa');
       const listaModal = document.getElementById('lista-empresas-cadastradas');
-
       const empresasArr = Object.values(empresasCadastradas);
 
       if (filterEmp) {
@@ -1174,7 +1192,6 @@
       const razaoSocial = document.getElementById('nova-emp-nome').value.trim();
       const nomeFantasia = document.getElementById('nova-emp-fantasia').value.trim();
       const filial = document.getElementById('nova-emp-filial').value;
-
       const donoNome = document.getElementById('nova-emp-dono-nome').value.trim();
       const donoIdAcesso = document.getElementById('nova-emp-dono-id').value.trim();
       const donoSenha = document.getElementById('nova-emp-dono-senha').value;
@@ -1222,23 +1239,18 @@
       empresasCadastradas[cnpjLimpo] = novaEmp;
       usuariosCadastrados[donoIdAcesso] = usuarioDono;
 
-      try {
-        await window.setDoc(window.doc(window.db, "empresas_zimo", cnpjLimpo), novaEmp);
-        await window.setDoc(window.doc(window.db, "usuarios_zimo", donoIdAcesso), usuarioDono);
+      await window.setDoc(window.doc(window.db, "empresas_zimo", cnpjLimpo), novaEmp);
+      await window.setDoc(window.doc(window.db, "usuarios_zimo", donoIdAcesso), usuarioDono);
 
-        atualizarSelectsEmpresas();
-        document.getElementById('nova-emp-cnpj').value = '';
-        document.getElementById('nova-emp-nome').value = '';
-        document.getElementById('nova-emp-fantasia').value = '';
-        document.getElementById('nova-emp-dono-nome').value = '';
-        document.getElementById('nova-emp-dono-id').value = '';
-        document.getElementById('nova-emp-dono-senha').value = '';
+      atualizarSelectsEmpresas();
+      document.getElementById('nova-emp-cnpj').value = '';
+      document.getElementById('nova-emp-nome').value = '';
+      document.getElementById('nova-emp-fantasia').value = '';
+      document.getElementById('nova-emp-dono-nome').value = '';
+      document.getElementById('nova-emp-dono-id').value = '';
+      document.getElementById('nova-emp-dono-senha').value = '';
 
-        alert(`Empresa "${razaoSocial}" cadastrada!\n\nAcesso do Dono liberado:\nID: ${donoIdAcesso}\nSenha: ${donoSenha}`);
-      } catch (e) {
-        console.error("Erro ao salvar empresa/dono:", e);
-        alert("Erro ao salvar no Firebase.");
-      }
+      alert(`Empresa "${razaoSocial}" cadastrada!\n\nAcesso do Dono liberado:\nID: ${donoIdAcesso}\nSenha: ${donoSenha}`);
     }
 
     async function excluirEmpresa(cnpjLimpo) {
@@ -1252,10 +1264,36 @@
           await window.deleteDoc(window.doc(window.db, "usuarios_zimo", emp.donoIdAcesso));
         }
       } catch (e) {
-        console.warn("Erro ao remover empresa do Firestore:", e);
+        console.warn("Erro ao remover empresa:", e);
       }
       atualizarSelectsEmpresas();
       renderizarAdmin();
+    }
+
+    async function carregarTodosRegistros() {
+      try {
+        const querySnapshot = await window.getDocs(window.collection(window.db, "registros_ponto"));
+        registros = [];
+        querySnapshot.forEach((doc) => {
+          registros.push(doc.data());
+        });
+
+        if (registros.length === 0) {
+          await popularDadosPlanilhaNovembro();
+        }
+
+        if (usuarioLogado) {
+          if (usuarioLogado.perfil !== 'colaborador') {
+            atualizarSelectsEmpresas();
+            atualizarFiltroColaboradores();
+            renderizarAdmin();
+          } else {
+            atualizarTelaUsuario();
+          }
+        }
+      } catch (e) {
+        console.error("Erro ao carregar do Firebase:", e);
+      }
     }
 
     async function popularDadosPlanilhaNovembro() {
@@ -1276,515 +1314,798 @@
         { dia: '2026-11-17', tipo: 'PRE' },
         { dia: '2026-11-18', tipo: 'PRE' },
         { dia: '2026-11-19', tipo: 'PRE' },
-        { dia: '2026-11-20', tipo: 'FER' },
-        { dia: '2026-11-21', tipo: 'PRE' },
-        { dia: '2026-11-23', tipo: 'PRE' },
-        { dia: '2026-11-24', tipo: 'PRE' },
-        { dia: '2026-11-25', tipo: 'PRE' },
-        { dia: '2026-11-26', tipo: 'PRE' },
-        { dia: '2026-11-27', tipo: 'PRE' },
-        { dia: '2026-11-28', tipo: 'PRE' },
-        { dia: '2026-11-30', tipo: 'PRE' }
+        { dia: '2026-11-20', tipo: 'MAN' },
+        { dia: '2026-11-21', tipo: 'LIB' }
       ];
 
-      const colaboradoresBase = ['willian', 'marciano', 'vinicius'];
-      const novosRegistros = [];
-
+      const usuarios = obterListaTrabalhadores('todas', 'todas');
       for (const item of diasNovembro) {
-        const dObj = new Date(item.dia + 'T12:00:00');
-        const ehSabado = dObj.getDay() === 6;
+        for (const u of usuarios) {
+          let statusUser = item.tipo;
+          if (u.id === 'willian' && item.willian) {
+            statusUser = item.willian;
+          }
 
-        for (const colabId of colaboradoresBase) {
-          const userObj = Object.values(usuariosCadastrados).find(u => u.id === colabId) || { nome: colabId, filial: 'paragominas' };
-          const idDoc = `${colabId}_${item.dia}`;
-          let statusEspecial = colabId === 'willian' && item.willian ? item.willian : item.tipo;
+          let entrada = '08:00';
+          let pausa_inicio = '12:00';
+          let pausa_retorno = '14:00';
+          let saida = '18:00';
+          let justificativa = '';
 
-          let entrada = '', pausa = '', retorno = '', saida = '', justificativa = 'Trabalho normal';
-          if (item.tipo === 'FER' || statusEspecial === 'FER') {
-            justificativa = 'Feriado';
-          } else if (statusEspecial === 'FAL') {
+          const partesData = item.dia.split('-');
+          const dataObj = new Date(partesData[0], partesData[1] - 1, partesData[2]);
+          const diaSemana = dataObj.getDay();
+          const nomeFeriado = obterFeriado(item.dia);
+
+          if (statusUser === 'FER' || statusUser === 'DOMINGO' || diaSemana === 0) {
+            entrada = ''; pausa_inicio = ''; pausa_retorno = ''; saida = '';
+            justificativa = nomeFeriado ? `Feriado (${nomeFeriado})` : (diaSemana === 0 ? 'Domingo' : 'Feriado');
+          } else if (diaSemana === 6) {
+            pausa_inicio = ''; pausa_retorno = ''; saida = '12:00';
+            justificativa = 'Sábado (Até 12h)';
+          } else if (statusUser === 'LIB' || statusUser === 'MAN') {
+            pausa_inicio = ''; pausa_retorno = ''; saida = '12:00';
+            justificativa = nomeFeriado ? `Feriado (${nomeFeriado}) - Manhã` : 'Liberado / Manhã';
+          } else if (statusUser === 'FAL') {
+            entrada = ''; pausa_inicio = ''; pausa_retorno = ''; saida = '';
             justificativa = 'Falta';
-          } else if (statusEspecial === 'LIB') {
-            justificativa = 'Folga / Liberado';
-          } else {
-            entrada = '08:00';
-            pausa = '12:00';
-            retorno = '13:00';
-            saida = ehSabado ? '12:00' : '17:00';
           }
 
-          const reg = {
-            id: idDoc,
-            usuarioId: colabId,
-            usuarioNome: userObj.nome,
-            filial: userObj.filial || 'paragominas',
-            empresaCnpj: userObj.empresaCnpj || '',
+          const docId = `${item.dia}_${u.id}`;
+          const regObj = {
+            id: docId,
+            userId: u.id,
+            nome: u.nome,
+            filial: u.filial,
+            empresaCnpj: u.empresaCnpj || '',
             data: item.dia,
-            entrada,
-            pausa,
-            retorno,
-            saida,
-            justificativa,
-            auditoria: []
+            entrada: entrada,
+            pausa_inicio: pausa_inicio,
+            pausa_retorno: pausa_retorno,
+            saida: saida,
+            justificativa: justificativa
           };
-
-          novosRegistros.push(reg);
-          try {
-            await window.setDoc(window.doc(window.db, "registros_ponto", idDoc), reg);
-          } catch (e) {
-            console.warn("Erro ao semear registro:", idDoc, e);
-          }
+          registros.push(regObj);
+          await window.setDoc(window.doc(window.db, "registros_ponto", docId), regObj);
         }
       }
-      registros = novosRegistros;
     }
 
-    function horaParaMinutos(horaStr) {
-      if (!horaStr || !horaStr.includes(':')) return null;
-      const [h, m] = horaStr.split(':').map(Number);
-      return h * 60 + m;
-    }
-
-    function minutosParaHoraFormatada(mins) {
-      const sinal = mins < 0 ? '-' : '';
-      const abs = Math.abs(Math.round(mins));
-      const h = String(Math.floor(abs / 60)).padStart(2, '0');
-      const m = String(abs % 60).padStart(2, '0');
-      return `${sinal}${h}:${m}`;
-    }
-
-    function calcularMinutosTrabalhados(reg) {
-      if (!reg || !reg.entrada || !reg.saida) return 0;
-      const e = horaParaMinutos(reg.entrada);
-      const s = horaParaMinutos(reg.saida);
-      if (e === null || s === null || s <= e) return 0;
-
-      let total = s - e;
-      const p = horaParaMinutos(reg.pausa);
-      const r = horaParaMinutos(reg.retorno);
-      if (p !== null && r !== null && r > p) total -= (r - p);
-      return Math.max(0, total);
-    }
-
-    function obterJornadaEsperadaMinutos(reg) {
-      if (!reg || !reg.data) return JORNADA_SEMANA_MINUTOS;
-      if (ehRegistroFeriado(reg)) return 0;
-      if (reg.justificativa && reg.justificativa.toLowerCase().includes('folga')) return 0;
-
-      const diaSemana = new Date(reg.data + 'T12:00:00').getDay();
-      if (diaSemana === 0) return 0;
-      if (diaSemana === 6) return JORNADA_SABADO_MINUTOS;
-      return JORNADA_SEMANA_MINUTOS;
-    }
-
-    function calcularSaldoMinutos(reg) {
-      const trabalhado = calcularMinutosTrabalhados(reg);
-      const esperado = obterJornadaEsperadaMinutos(reg);
-      if (trabalhado === 0 && esperado > 0) return -esperado;
-      return trabalhado - esperado;
-    }
-
+    // =========================================================================
+    // LÓGICA DO MODAL DE CÂMERA (SELFIE) + LOCALIZAÇÃO GPS + CERCA PARAGOMINAS
+    // =========================================================================
     async function abrirModalCameraPonto(tipo) {
       tipoPontoPendente = tipo;
       coordsAtuais = null;
 
       const titulos = {
-        entrada: '📸 Registrar Entrada',
-        pausa_inicio: '📸 Iniciar Pausa',
-        pausa_retorno: '📸 Retorno da Pausa',
-        saida: '📸 Registrar Saída'
+        'entrada': '📸 Selfie: Registrar Entrada',
+        'pausa_inicio': '📸 Selfie: Iniciar Pausa',
+        'pausa_retorno': '📸 Selfie: Retorno da Pausa',
+        'saida': '📸 Selfie: Registrar Saída'
       };
       document.getElementById('camera-modal-titulo').innerText = titulos[tipo] || '📸 Confirmação de Ponto';
-      document.getElementById('gps-status-box').innerText = '📍 Buscando sua localização GPS...';
-      document.getElementById('btn-confirmar-selfie').disabled = true;
-      document.getElementById('btn-confirmar-selfie').innerText = '⏳ Aguardando Câmera/GPS...';
+
+      const gpsBox = document.getElementById('gps-status-box');
+      const btnConfirmar = document.getElementById('btn-confirmar-selfie');
+      gpsBox.innerHTML = '📍 Buscando sua localização GPS...';
+      gpsBox.style.borderLeftColor = '#0284c7';
+      btnConfirmar.disabled = true;
+      btnConfirmar.innerText = '⏳ Aguardando Câmera/GPS...';
+
       document.getElementById('camera-modal').classList.remove('hidden');
 
-      let cameraOk = false;
-      let gpsOk = false;
+      let cameraPronta = false;
+      let gpsPronto = false;
 
-      function verificarPronto() {
-        if (cameraOk || gpsOk) {
-          document.getElementById('btn-confirmar-selfie').disabled = false;
-          document.getElementById('btn-confirmar-selfie').innerText = '✅ Confirmar Ponto';
+      function checarLiberacaoBotao() {
+        if (cameraPronta && gpsPronto) {
+          btnConfirmar.disabled = false;
+          btnConfirmar.innerText = '📸 Tirar Foto & Confirmar Ponto';
         }
       }
 
-      if (navigator.mediaDevices && navigator.mediaDevices.getUserMedia) {
-        try {
-          streamCameraAtual = await navigator.mediaDevices.getUserMedia({ video: { facingMode: 'user' }, audio: false });
-          const videoEl = document.getElementById('camera-video');
-          videoEl.srcObject = streamCameraAtual;
-          cameraOk = true;
-          verificarPronto();
-        } catch (err) {
-          console.warn("Câmera indisponível:", err);
-        }
+      try {
+        streamCameraAtual = await navigator.mediaDevices.getUserMedia({
+          video: { facingMode: "user", width: { ideal: 480 }, height: { ideal: 360 } },
+          audio: false
+        });
+        const videoEl = document.getElementById('camera-video');
+        videoEl.srcObject = streamCameraAtual;
+        await videoEl.play();
+        cameraPronta = true;
+        checarLiberacaoBotao();
+      } catch (err) {
+        console.error("Erro ao acessar câmera:", err);
+        gpsBox.innerHTML = `❌ <b>Erro na Câmera (${err.name || 'Erro'}):</b> Permita o acesso à câmera nas configurações do navegador.`;
+        gpsBox.style.borderLeftColor = 'var(--red)';
       }
 
-      if (navigator.geolocation) {
-        navigator.geolocation.getCurrentPosition(
-          (pos) => {
-            coordsAtuais = {
-              lat: pos.coords.latitude,
-              lng: pos.coords.longitude,
-              accuracy: Math.round(pos.coords.accuracy)
-            };
-            const avaliacao = avaliarLocalizacaoFilial(usuarioLogado.filial, coordsAtuais.lat, coordsAtuais.lng);
-            const gpsBox = document.getElementById('gps-status-box');
-            if (avaliacao.temRegra) {
-              gpsBox.innerHTML = `📍 GPS: ${coordsAtuais.lat.toFixed(6)}, ${coordsAtuais.lng.toFixed(6)} (±${coordsAtuais.accuracy}m)<br><strong>${avaliacao.alertaTexto}</strong>`;
-            } else {
-              gpsBox.innerText = `📍 GPS: ${coordsAtuais.lat.toFixed(6)}, ${coordsAtuais.lng.toFixed(6)} (±${coordsAtuais.accuracy}m)`;
-            }
-            gpsOk = true;
-            verificarPronto();
-          },
-          () => {
-            document.getElementById('gps-status-box').innerText = '⚠️ Localização GPS não obtida. O ponto será registrado com aviso.';
-            gpsOk = true;
-            verificarPronto();
-          },
-          { enableHighAccuracy: true, timeout: 10000 }
-        );
-      } else {
-        document.getElementById('gps-status-box').innerText = '⚠️ Navegador sem suporte a GPS.';
-        gpsOk = true;
-        verificarPronto();
+      if (!navigator.geolocation) {
+        gpsBox.innerHTML = '❌ Seu navegador não suporta GPS.';
+        gpsBox.style.borderLeftColor = 'var(--red)';
+        return;
       }
+
+      navigator.geolocation.getCurrentPosition(
+        (pos) => {
+          const lat = pos.coords.latitude;
+          const lng = pos.coords.longitude;
+          const precisao = Math.round(pos.coords.accuracy);
+          const geoInfo = avaliarLocalizacaoFilial(usuarioLogado.filial, lat, lng);
+
+          coordsAtuais = {
+            lat,
+            lng,
+            precisao,
+            ...geoInfo
+          };
+
+          let statusCercaHtml = '';
+          if (geoInfo.temRegra) {
+            statusCercaHtml = geoInfo.dentroDoRaio
+              ? `<br><span style="color:var(--green);font-weight:700;">🟢 ${geoInfo.alertaTexto}</span>`
+              : `<br><span style="color:#b45309;font-weight:700;">⚠️ ${geoInfo.alertaTexto} (será registrado com aviso)</span>`;
+          }
+
+          gpsBox.innerHTML = `✅ <b>Localização Confirmada!</b><br>Lat: ${lat.toFixed(5)} | Lng: ${lng.toFixed(5)} (Precisão: ~${precisao}m)${statusCercaHtml}`;
+          gpsBox.style.borderLeftColor = geoInfo.temRegra && !geoInfo.dentroDoRaio ? 'var(--orange)' : 'var(--green)';
+          gpsPronto = true;
+          checarLiberacaoBotao();
+        },
+        (err) => {
+          console.error("Erro GPS:", err);
+          gpsBox.innerHTML = `❌ <b>Erro no GPS (${err.message || 'Permissão negada'}):</b> Ative a localização do aparelho e permita no navegador.`;
+          gpsBox.style.borderLeftColor = 'var(--red)';
+        },
+        { enableHighAccuracy: true, timeout: 15000, maximumAge: 0 }
+      );
     }
 
     function fecharModalCamera() {
       if (streamCameraAtual) {
-        streamCameraAtual.getTracks().forEach(t => t.stop());
+        streamCameraAtual.getTracks().forEach(track => track.stop());
         streamCameraAtual = null;
       }
-      const videoEl = document.getElementById('camera-video');
-      if (videoEl) videoEl.srcObject = null;
       document.getElementById('camera-modal').classList.add('hidden');
       tipoPontoPendente = null;
     }
 
     async function confirmarPontoComSelfie() {
-      if (!usuarioLogado || !tipoPontoPendente) return;
+      if (!tipoPontoPendente || !coordsAtuais) return;
 
-      const btn = document.getElementById('btn-confirmar-selfie');
-      btn.disabled = true;
-      btn.innerText = '⏳ Salvando...';
+      const btnConfirmar = document.getElementById('btn-confirmar-selfie');
+      btnConfirmar.disabled = true;
+      btnConfirmar.innerText = '⏳ Salvando Selfie e Ponto...';
+
+      const videoEl = document.getElementById('camera-video');
+      const canvas = document.createElement('canvas');
+      canvas.width = 320;
+      canvas.height = 240;
+      const ctx = canvas.getContext('2d');
+      ctx.translate(canvas.width, 0);
+      ctx.scale(-1, 1);
+      ctx.drawImage(videoEl, 0, 0, canvas.width, canvas.height);
+      const fotoBase64 = canvas.toDataURL('image/jpeg', 0.6);
 
       const hoje = getHojeISO();
-      const agora = new Date();
-      const horaAtual = `${String(agora.getHours()).padStart(2, '0')}:${String(agora.getMinutes()).padStart(2, '0')}`;
-      const idDoc = `${usuarioLogado.id}_${hoje}`;
+      const horaAtual = new Date().toLocaleTimeString('pt-BR', { hour: '2-digit', minute: '2-digit' });
+      const docId = `${hoje}_${usuarioLogado.id}`;
+      const mapsLink = `https://www.google.com/maps?q=${coordsAtuais.lat},${coordsAtuais.lng}`;
 
-      let reg = registros.find(r => r.id === idDoc);
+      let urlFotoFinal = fotoBase64;
+      try {
+        if (window.storage && window.storageRef && window.uploadString && window.getDownloadURL) {
+          const caminhoStorage = `selfies_ponto/${hoje}/${usuarioLogado.id}_${tipoPontoPendente}_${Date.now()}.jpg`;
+          const fileRef = window.storageRef(window.storage, caminhoStorage);
+          await window.uploadString(fileRef, fotoBase64, 'data_url');
+          urlFotoFinal = await window.getDownloadURL(fileRef);
+        }
+      } catch (storageErr) {
+        console.warn("Storage indisponível no momento, usando foto comprimida:", storageErr);
+      }
+
+      let reg = registros.find(r => r.id === docId);
       if (!reg) {
         reg = {
-          id: idDoc,
-          usuarioId: usuarioLogado.id,
-          usuarioNome: usuarioLogado.nome,
-          filial: usuarioLogado.filial || 'paragominas',
+          id: docId,
+          userId: usuarioLogado.id,
+          nome: usuarioLogado.nome,
+          filial: usuarioLogado.filial,
           empresaCnpj: usuarioLogado.empresaCnpj || '',
           data: hoje,
           entrada: '',
-          pausa: '',
-          retorno: '',
+          pausa_inicio: '',
+          pausa_retorno: '',
           saida: '',
           justificativa: 'Trabalho normal',
-          auditoria: []
+          auditoria: {}
         };
       }
 
+      if (!reg.auditoria) reg.auditoria = {};
       if (tipoPontoPendente === 'entrada') reg.entrada = horaAtual;
-      if (tipoPontoPendente === 'pausa_inicio') reg.pausa = horaAtual;
-      if (tipoPontoPendente === 'pausa_retorno') reg.retorno = horaAtual;
+      if (tipoPontoPendente === 'pausa_inicio') reg.pausa_inicio = horaAtual;
+      if (tipoPontoPendente === 'pausa_retorno') reg.pausa_retorno = horaAtual;
       if (tipoPontoPendente === 'saida') reg.saida = horaAtual;
 
-      let fotoUrl = null;
-      const videoEl = document.getElementById('camera-video');
-      if (streamCameraAtual && videoEl && videoEl.readyState >= 2) {
-        try {
-          const canvas = document.createElement('canvas');
-          canvas.width = 480;
-          canvas.height = 360;
-          const ctx = canvas.getContext('2d');
-          ctx.drawImage(videoEl, 0, 0, canvas.width, canvas.height);
-          const dataUrl = canvas.toDataURL('image/jpeg', 0.7);
-          const caminho = `selfies_ponto/${usuarioLogado.id}/${hoje}_${tipoPontoPendente}_${Date.now()}.jpg`;
-          const sRef = window.storageRef(window.storage, caminho);
-          await window.uploadString(sRef, dataUrl, 'data_url');
-          fotoUrl = await window.getDownloadURL(sRef);
-        } catch (e) {
-          console.warn("Falha ao enviar selfie:", e);
-        }
-      }
-
-      const avaliacaoGeo = coordsAtuais
-        ? avaliarLocalizacaoFilial(reg.filial, coordsAtuais.lat, coordsAtuais.lng)
-        : null;
-
-      if (!Array.isArray(reg.auditoria)) reg.auditoria = [];
-      reg.auditoria.push({
-        tipo: tipoPontoPendente,
+      reg.auditoria[tipoPontoPendente] = {
         hora: horaAtual,
-        registradoEm: agora.toISOString(),
-        fotoUrl,
-        coords: coordsAtuais,
-        avaliacaoGeo
-      });
+        foto: urlFotoFinal,
+        lat: coordsAtuais.lat,
+        lng: coordsAtuais.lng,
+        precisao: coordsAtuais.precisao,
+        linkMapa: mapsLink,
+        dentroDoRaio: coordsAtuais.dentroDoRaio,
+        distanciaMetros: coordsAtuais.distanciaMetros,
+        raioMetros: coordsAtuais.raioMetros,
+        alertaDistancia: coordsAtuais.alertaTexto || null
+      };
 
-      try {
-        await window.setDoc(window.doc(window.db, "registros_ponto", idDoc), reg);
-        const idx = registros.findIndex(r => r.id === idDoc);
-        if (idx >= 0) registros[idx] = reg;
-        else registros.push(reg);
+      await window.setDoc(window.doc(window.db, "registros_ponto", docId), reg);
 
-        fecharModalCamera();
-        atualizarTelaUsuario();
-        alert(`Ponto (${tipoPontoPendente}) registrado às ${horaAtual}!`);
-      } catch (e) {
-        console.error("Erro ao salvar ponto:", e);
-        alert("Erro ao salvar ponto no servidor.");
-        btn.disabled = false;
-        btn.innerText = '✅ Confirmar Ponto';
+      const idx = registros.findIndex(r => r.id === docId);
+      if (idx >= 0) registros[idx] = reg;
+      else registros.push(reg);
+
+      const tipoSalvo = tipoPontoPendente;
+      const avisoFora = coordsAtuais.temRegra && !coordsAtuais.dentroDoRaio ? coordsAtuais.alertaTexto : null;
+      fecharModalCamera();
+      atualizarTelaUsuario();
+      if (usuarioLogado.perfil !== 'colaborador') renderizarAdmin();
+
+      if (avisoFora) {
+        alert(`✅ Ponto (${tipoSalvo.replace('_', ' ').toUpperCase()}) registrado às ${horaAtual}!\n⚠️ Aviso: ${avisoFora}.`);
+      } else {
+        alert(`✅ Ponto (${tipoSalvo.replace('_', ' ').toUpperCase()}) registrado às ${horaAtual} com Selfie e GPS!`);
       }
     }
 
-    function atualizarTelaUsuario() {
-      if (!usuarioLogado) return;
-      const hoje = getHojeISO();
-      const meusRegs = registros
-        .filter(r => r.usuarioId === usuarioLogado.id)
-        .sort((a, b) => b.data.localeCompare(a.data));
+    function obterResumoAlertasDistancia(reg) {
+      if (!reg || !reg.auditoria) return [];
+      const alertas = [];
+      for (const dados of Object.values(reg.auditoria)) {
+        if (dados && dados.dentroDoRaio === false && dados.alertaDistancia) {
+          alertas.push(`${dados.hora}: ${dados.alertaDistancia}`);
+        }
+      }
+      return alertas;
+    }
 
-      const regHoje = meusRegs.find(r => r.data === hoje);
-      const resumoEl = document.getElementById('meu-resumo-hoje');
-      if (resumoEl) {
-        if (!regHoje) {
-          resumoEl.innerHTML = `<p style="font-size: 13px; color: #4b5563;">Nenhum registro hoje (${hoje}).</p>`;
-        } else {
-          resumoEl.innerHTML = `<p style="font-size: 13px; color: #1f2937;">
-            <strong>Hoje:</strong> Entrada: <b>${regHoje.entrada || '--:--'}</b> |
-            Pausa: <b>${regHoje.pausa || '--:--'}</b> |
-            Retorno: <b>${regHoje.retorno || '--:--'}</b> |
-            Saída: <b>${regHoje.saida || '--:--'}</b>
-          </p>`;
+    function abrirModalAuditoria(regId) {
+      const reg = registros.find(r => r.id === regId);
+      if (!reg || !reg.auditoria) return;
+
+      document.getElementById('auditoria-subtitulo').innerText = `Colaborador: ${obterNomeExibicaoRegistro(reg)} | Data: ${(reg.data || '').split('-').reverse().join('/')}`;
+      const listaDiv = document.getElementById('auditoria-lista');
+      listaDiv.innerHTML = '';
+
+      const nomesTipos = {
+        'entrada': '1. Entrada',
+        'pausa_inicio': '2. Início da Pausa',
+        'pausa_retorno': '3. Retorno da Pausa',
+        'saida': '4. Saída'
+      };
+
+      let encontrou = false;
+      for (const [chave, label] of Object.entries(nomesTipos)) {
+        const dados = reg.auditoria[chave];
+        if (dados) {
+          encontrou = true;
+          const mapsUrl = dados.linkMapa || `https://www.google.com/maps?q=${dados.lat},${dados.lng}`;
+          const badgeDist = dados.alertaDistancia
+            ? `<div style="margin-top:6px;font-size:12px;font-weight:700;color:${dados.dentroDoRaio === false ? '#b45309' : 'var(--green)'};">${dados.dentroDoRaio === false ? '⚠️' : '🟢'} ${dados.alertaDistancia}</div>`
+            : '';
+
+          const card = document.createElement('div');
+          card.className = 'auditoria-foto-card';
+          card.innerHTML = `
+            <div style="display:flex; justify-content:space-between; align-items:center;">
+              <strong>${label} — ${dados.hora}</strong>
+              <a href="${mapsUrl}" target="_blank" style="background:#0284c7; color:white; padding:4px 8px; border-radius:4px; text-decoration:none; font-size:12px; font-weight:600;">
+                🗺️ Ver no Mapa
+              </a>
+            </div>
+            ${badgeDist}
+            <div style="font-size:11px; color:#6b7280; margin-top:4px;">
+              Coordenadas: ${dados.lat.toFixed(5)}, ${dados.lng.toFixed(5)} (Precisão: ~${dados.precisao || '?'}m)
+            </div>
+            ${dados.foto ? `<img src="${dados.foto}" alt="Selfie ${label}">` : ''}
+          `;
+          listaDiv.appendChild(card);
         }
       }
 
+      if (!encontrou) {
+        listaDiv.innerHTML = '<p style="font-size:13px; color:#6b7280;">Nenhuma foto registrada para este dia.</p>';
+      }
+
+      document.getElementById('auditoria-modal').classList.remove('hidden');
+    }
+
+    function fecharModalAuditoria() {
+      document.getElementById('auditoria-modal').classList.add('hidden');
+    }
+
+    // =========================================================================
+    // FERIADOS, CÁLCULOS E RENDERIZAÇÃO
+    // =========================================================================
+    async function salvarFeriadoGeralFirebase() {
+      const dataFeriado = document.getElementById('feriado-data').value;
+      const nomeFeriado = document.getElementById('feriado-nome').value.trim();
+      const selectFilialModal = document.getElementById('feriado-filial');
+      const filialEscolhida = selectFilialModal ? selectFilialModal.value : 'todas';
+
+      if (!dataFeriado || !nomeFeriado) {
+        alert('Por favor, preencha a data e o nome/motivo do feriado.');
+        return;
+      }
+
+      const empresaAlvo = ehDonoEmpresa() ? usuarioLogado.empresaCnpj : 'todas';
+      const trabalhadoresAfetados = obterListaTrabalhadores(filialEscolhida, empresaAlvo);
+
+      if (trabalhadoresAfetados.length === 0) {
+        alert('Nenhum colaborador encontrado para a seleção.');
+        return;
+      }
+
+      for (const u of trabalhadoresAfetados) {
+        const docId = `${dataFeriado}_${u.id}`;
+        const regObj = {
+          id: docId,
+          userId: u.id,
+          nome: u.nome,
+          filial: u.filial,
+          empresaCnpj: u.empresaCnpj || '',
+          data: dataFeriado,
+          entrada: '',
+          pausa_inicio: '',
+          pausa_retorno: '',
+          saida: '',
+          justificativa: `Feriado (${nomeFeriado})`
+        };
+        await window.setDoc(window.doc(window.db, "registros_ponto", docId), regObj);
+        const index = registros.findIndex(r => r.id === docId);
+        if (index >= 0) {
+          registros[index] = regObj;
+        } else {
+          registros.push(regObj);
+        }
+      }
+
+      alert(`Feriado "${nomeFeriado}" aplicado com sucesso!`);
+      fecharModalFeriado();
+      renderizarAdmin();
+    }
+
+    async function removerFeriadoFirebase() {
+      const dataFeriado = document.getElementById('feriado-data').value;
+      const selectFilialModal = document.getElementById('feriado-filial');
+      const filialEscolhida = selectFilialModal ? selectFilialModal.value : 'todas';
+
+      if (!dataFeriado) {
+        alert('Por favor, selecione a data do feriado que deseja remover.');
+        return;
+      }
+
+      if (!confirm(`Deseja realmente remover o feriado da data ${dataFeriado.split('-').reverse().join('/')}?`)) {
+        return;
+      }
+
+      const empresaAlvo = ehDonoEmpresa() ? usuarioLogado.empresaCnpj : 'todas';
+      const trabalhadoresAfetados = obterListaTrabalhadores(filialEscolhida, empresaAlvo);
+
+      for (const u of trabalhadoresAfetados) {
+        const docId = `${dataFeriado}_${u.id}`;
+        try {
+          if (window.deleteDoc && window.doc && window.db) {
+            await window.deleteDoc(window.doc(window.db, "registros_ponto", docId));
+          }
+        } catch (e) {
+          console.warn("Documento não encontrado:", docId);
+        }
+        registros = registros.filter(r => r.id !== docId);
+      }
+
+      alert('Feriado removido com sucesso!');
+      fecharModalFeriado();
+      renderizarAdmin();
+    }
+
+    function abrirModalFeriadoGeral() {
+      document.getElementById('feriado-data').value = getHojeISO();
+      document.getElementById('feriado-nome').value = '';
+      document.getElementById('feriado-modal').classList.remove('hidden');
+    }
+
+    function fecharModalFeriado() {
+      document.getElementById('feriado-modal').classList.add('hidden');
+    }
+
+    function horaParaMinutos(hhmm) {
+      if (!hhmm) return null;
+      const [h, m] = hhmm.split(':').map(Number);
+      return h * 60 + m;
+    }
+
+    function minutosParaHora(min) {
+      if (min === null || isNaN(min)) return '--';
+      const sinal = min < 0 ? '-' : '+';
+      const abs = Math.abs(min);
+      const h = Math.floor(abs / 60);
+      const m = abs % 60;
+      return `${sinal}${String(h).padStart(2, '0')}h${String(m).padStart(2, '0')}m`;
+    }
+
+    function minutosDuracao(min) {
+      if (min <= 0) return '00h00m';
+      const h = String(Math.floor(min / 60)).padStart(2, '0');
+      const m = String(min % 60).padStart(2, '0');
+      return `${h}h${m}m`;
+    }
+
+    function calcularJornada(reg) {
+      const partes = (reg.data || '2026-01-01').split('-');
+      const dataObj = new Date(partes[0], partes[1] - 1, partes[2]);
+      const diaSemana = dataObj.getDay();
+      const ehFeriado = ehRegistroFeriado(reg);
+
+      let meta = JORNADA_SEMANA_MINUTOS;
+      if (diaSemana === 0 || ehFeriado) {
+        meta = 0;
+      } else if (diaSemana === 6) {
+        meta = JORNADA_SABADO_MINUTOS;
+      }
+
+      if (ehFeriado && (!reg.entrada || !reg.saida)) {
+        return { trabalhado: 0, saldo: 0, completo: true };
+      }
+
+      if (reg.justificativa === 'Falta') {
+        return { trabalhado: 0, saldo: -meta, completo: true };
+      }
+
+      const ent = horaParaMinutos(reg.entrada);
+      const pIni = horaParaMinutos(reg.pausa_inicio);
+      const pRet = horaParaMinutos(reg.pausa_retorno);
+      const sai = horaParaMinutos(reg.saida);
+
+      if (ent === null || sai === null) {
+        return { trabalhado: 0, saldo: 0, completo: false };
+      }
+
+      let total = sai - ent;
+      if (pIni !== null && pRet !== null) {
+        total -= (pRet - pIni);
+      }
+
+      return {
+        trabalhado: total,
+        saldo: total - meta,
+        completo: true
+      };
+    }
+
+    function atualizarTelaUsuario() {
+      const hoje = getHojeISO();
+      const docId = `${hoje}_${usuarioLogado.id}`;
+      const regHoje = registros.find(r => r.id === docId);
+
+      const divResumo = document.getElementById('meu-resumo-hoje');
+      if (regHoje) {
+        const alertas = obterResumoAlertasDistancia(regHoje);
+        const avisoHtml = alertas.length > 0
+          ? `<br><span class="badge-alerta-gps">⚠️ ${alertas.join(' | ')}</span>`
+          : '';
+        divResumo.innerHTML = `<p style="font-size:13px; color:var(--green); font-weight:600;">Status de Hoje: Entrada ${regHoje.entrada || '--:--'} | Pausa ${regHoje.pausa_inicio || '--:--'} | Retorno ${regHoje.pausa_retorno || '--:--'} | Saída ${regHoje.saida || '--:--'}${avisoHtml}</p>`;
+      } else {
+        divResumo.innerHTML = `<p style="font-size:13px; color:#6b7280;">Nenhum registro de ponto para hoje ainda.</p>`;
+      }
+
       const tbody = document.getElementById('meu-historico-body');
-      if (!tbody) return;
-      tbody.innerHTML = "";
+      tbody.innerHTML = '';
+      const meusRegs = registros.filter(r => (r.userId || r.usuarioId) === usuarioLogado.id).sort((a, b) => (b.data || '').localeCompare(a.data || ''));
 
       meusRegs.forEach(r => {
-        const trab = calcularMinutosTrabalhados(r);
-        const saldo = calcularSaldoMinutos(r);
-        const feriadoNome = obterFeriado(r.data);
+        const j = calcularJornada(r);
+        const alertas = obterResumoAlertasDistancia(r);
         const tr = document.createElement('tr');
         tr.innerHTML = `
-          <td>${r.data}${feriadoNome ? `<br><span class="badge-feriado-tbl">${feriadoNome}</span>` : ''}</td>
+          <td>${(r.data || '').split('-').reverse().join('/')}</td>
           <td>${r.entrada || '--:--'}</td>
-          <td>${r.pausa || '--:--'}</td>
-          <td>${r.retorno || '--:--'}</td>
+          <td>${r.pausa_inicio || '--:--'}</td>
+          <td>${r.pausa_retorno || '--:--'}</td>
           <td>${r.saida || '--:--'}</td>
-          <td>${minutosParaHoraFormatada(trab)}</td>
-          <td class="${saldo >= 0 ? 'saldo-pos' : 'saldo-neg'}">${minutosParaHoraFormatada(saldo)}</td>
+          <td>${minutosDuracao(j.trabalhado)}</td>
+          <td class="${j.saldo >= 0 ? 'saldo-pos' : 'saldo-neg'}">${minutosParaHora(j.saldo)} ${r.justificativa ? `<br><span class="badge-feriado-tbl">${r.justificativa}</span>` : ''} ${alertas.length > 0 ? `<br><span class="badge-alerta-gps">⚠️ Fora do raio (200m)</span>` : ''}</td>
         `;
         tbody.appendChild(tr);
       });
     }
 
     function atualizarFiltroColaboradores() {
-      const filialSel = document.getElementById('filter-filial').value;
-      const empresaSel = ehDonoEmpresa() ? usuarioLogado.empresaCnpj : document.getElementById('filter-empresa').value;
+      const filialFiltro = document.getElementById('filter-filial').value;
+      const empresaFiltro = ehDonoEmpresa() ? usuarioLogado.empresaCnpj : document.getElementById('filter-empresa').value;
       const selectUser = document.getElementById('filter-user');
       const selectCalUser = document.getElementById('cal-colaborador');
 
-      const trabs = obterListaTrabalhadores(filialSel, empresaSel);
+      const trabalhadores = obterListaTrabalhadores(filialFiltro, empresaFiltro);
       selectUser.innerHTML = '<option value="todos">Todos da Seleção</option>';
-      selectCalUser.innerHTML = '<option value="todos">Todos (Consolidado)</option>';
+      selectCalUser.innerHTML = '';
 
-      trabs.forEach(u => {
-        const opt1 = document.createElement('option');
-        opt1.value = u.id;
-        opt1.innerText = `${u.nome} (${u.funcao || u.perfil})`;
-        selectUser.appendChild(opt1);
-
-        const opt2 = document.createElement('option');
-        opt2.value = u.id;
-        opt2.innerText = u.nome;
-        selectCalUser.appendChild(opt2);
+      trabalhadores.forEach(u => {
+        selectUser.innerHTML += `<option value="${u.id}">${u.nome} (${NOMES_FILIAIS[u.filial] || u.filial})</option>`;
+        selectCalUser.innerHTML += `<option value="${u.id}">${u.nome} - ${u.funcao || 'Colaborador'} (${NOMES_FILIAIS[u.filial] || u.filial})</option>`;
       });
-    }
 
-    function obterEmpresaDoRegistro(r) {
-      const cnpj = r.empresaCnpj || (Object.values(usuariosCadastrados).find(u => u.id === r.usuarioId)?.empresaCnpj) || '';
-      return empresasCadastradas[cnpj] || null;
-    }
-
-    function filtrarRegistrosVisiveis() {
-      const filialSel = document.getElementById('filter-filial').value;
-      const empresaSel = ehDonoEmpresa() ? usuarioLogado.empresaCnpj : document.getElementById('filter-empresa').value;
-      const userSel = document.getElementById('filter-user').value;
-
-      return registros.filter(r => {
-        const empObj = obterEmpresaDoRegistro(r);
-        const regCnpj = empObj ? empObj.cnpjLimpo : (r.empresaCnpj || '');
-        const matchEmpresa = ehDonoEmpresa()
-          ? (regCnpj !== '' && regCnpj === usuarioLogado.empresaCnpj)
-          : (empresaSel === 'todas' || regCnpj === empresaSel);
-        const matchFilial = filialSel === 'todas' || r.filial === filialSel;
-        const matchUser = userSel === 'todos' || r.usuarioId === userSel;
-        return matchEmpresa && matchFilial && matchUser;
-      });
+      renderizarCalendario();
     }
 
     function renderizarAdmin() {
+      const filialFiltro = document.getElementById('filter-filial').value;
+      const empresaFiltro = ehDonoEmpresa() ? usuarioLogado.empresaCnpj : document.getElementById('filter-empresa').value;
+      const userFiltro = document.getElementById('filter-user').value;
       const podeEditar = podeEditarSistema();
-      const filtrados = filtrarRegistrosVisiveis().sort((a, b) => b.data.localeCompare(a.data));
 
-      let totalTrabalhadoMin = 0;
-      let totalSaldoMin = 0;
+      let trabalhadores = obterListaTrabalhadores(filialFiltro, empresaFiltro);
+      if (userFiltro !== 'todos') {
+        trabalhadores = trabalhadores.filter(u => u.id === userFiltro);
+      }
+
+      const summaryDiv = document.getElementById('admin-summary');
+      summaryDiv.innerHTML = '';
+
+      trabalhadores.forEach(u => {
+        const regsU = registros.filter(r => (r.userId || r.usuarioId) === u.id);
+        let saldoTotal = 0;
+        let presencas = 0;
+        let faltas = 0;
+
+        regsU.forEach(r => {
+          const j = calcularJornada(r);
+          if (j.completo) saldoTotal += j.saldo;
+          if (r.entrada && r.saida) presencas++;
+          if (r.justificativa === 'Falta') faltas++;
+        });
+
+        const empObj = u.empresaCnpj ? empresasCadastradas[u.empresaCnpj] : null;
+        const card = document.createElement('div');
+        card.className = 'summary-item';
+        card.innerHTML = `
+          <h4 style="margin-bottom: 4px;">${u.nome}</h4>
+          <span style="font-size:12px; color:#6b7280;">📌 ${u.funcao || 'Colaborador'}</span><br>
+          <span style="font-size:12px; color:#6b7280;">📍 ${NOMES_FILIAIS[u.filial] || u.filial}</span>
+          ${empObj ? `<br><span style="font-size:11px; color:#1e40af; font-weight:600;">🏢 ${empObj.nomeFantasia || empObj.razaoSocial} (${empObj.cnpjFormatado})</span>` : ''}
+          <div style="margin-top: 8px; font-size: 15px; font-weight: bold;" class="${saldoTotal >= 0 ? 'saldo-pos' : 'saldo-neg'}">
+            Saldo: ${minutosParaHora(saldoTotal)}
+          </div>
+          <div style="font-size: 12px; color: #4b5563; margin-top: 4px;">
+            ✅ Presenças: ${presencas} | ❌ Faltas: ${faltas}
+          </div>
+        `;
+        summaryDiv.appendChild(card);
+      });
 
       const tbody = document.getElementById('admin-table-body');
-      tbody.innerHTML = "";
+      tbody.innerHTML = '';
 
-      filtrados.forEach(r => {
-        const trab = calcularMinutosTrabalhados(r);
-        const saldo = calcularSaldoMinutos(r);
-        totalTrabalhadoMin += trab;
-        totalSaldoMin += saldo;
+      let regsFiltrados = registros.filter(r => {
+        const rUserId = r.userId || r.usuarioId;
+        const u = Object.values(usuariosCadastrados).find(x => x.id === rUserId || x.idAcesso === rUserId);
+        const empObj = obterEmpresaDoRegistro(r);
+        const regCnpj = empObj ? empObj.cnpjLimpo : (r.empresaCnpj || '');
 
-        const feriadoNome = obterFeriado(r.data);
+        if (ehDonoEmpresa()) {
+          if (!regCnpj || regCnpj !== usuarioLogado.empresaCnpj) return false;
+        } else if (empresaFiltro !== 'todas' && regCnpj !== empresaFiltro) {
+          return false;
+        }
+
+        const filialRef = r.filial || u?.filial || '';
+        if (filialFiltro !== 'todas' && filialRef !== filialFiltro) return false;
+        if (userFiltro !== 'todos' && rUserId !== userFiltro) return false;
+        return true;
+      }).sort((a, b) => (b.data || '').localeCompare(a.data || ''));
+
+      regsFiltrados.forEach(r => {
+        const rUserId = r.userId || r.usuarioId;
+        const u = Object.values(usuariosCadastrados).find(x => x.id === rUserId || x.idAcesso === rUserId);
+        const j = calcularJornada(r);
+        const temFoto = r.auditoria && Object.keys(r.auditoria).length > 0;
+        const alertasDist = obterResumoAlertasDistancia(r);
+        const nomeColab = obterNomeExibicaoRegistro(r);
         const empObj = obterEmpresaDoRegistro(r);
         const empLabel = empObj ? `${empObj.nomeFantasia || empObj.razaoSocial} (${empObj.cnpjFormatado})` : '';
-        const alertasGps = Array.isArray(r.auditoria)
-          ? r.auditoria.filter(a => a.avaliacaoGeo && a.avaliacaoGeo.temRegra && !a.avaliacaoGeo.dentroDoRaio)
-          : [];
+        const filialLabel = NOMES_FILIAIS[r.filial || u?.filial] || (r.filial || u?.filial || '');
 
         const tr = document.createElement('tr');
         tr.innerHTML = `
-          <td>${r.data}${feriadoNome ? `<br><span class="badge-feriado-tbl">${feriadoNome}</span>` : ''}</td>
+          <td>${(r.data || '').split('-').reverse().join('/')}</td>
           <td>
-            <strong>${r.usuarioNome || r.usuarioId}</strong><br>
-            <span style="font-size:12px;color:#6b7280;">${NOMES_FILIAIS[r.filial] || r.filial}</span>
-            ${empLabel ? `<br><span style="font-size:11px;color:#1e40af;font-weight:600;">🏢 ${empLabel}</span>` : ''}
-            ${alertasGps.length > 0 ? `<br><span class="badge-alerta-gps">⚠️ Fora do raio (${alertasGps[0].avaliacaoGeo.distanciaMetros}m)</span>` : ''}
+            <b>${nomeColab}</b>
+            ${filialLabel ? `<br><span style="font-size:11px; color:#6b7280;">${filialLabel}</span>` : ''}
+            ${empLabel ? `<br><span style="font-size:11px; color:#1e40af; font-weight:600;">🏢 ${empLabel}</span>` : ''}
           </td>
           <td>${r.entrada || '--:--'}</td>
-          <td>${r.pausa || '--:--'}</td>
-          <td>${r.retorno || '--:--'}</td>
+          <td>${r.pausa_inicio || '--:--'}</td>
+          <td>${r.pausa_retorno || '--:--'}</td>
           <td>${r.saida || '--:--'}</td>
-          <td>${minutosParaHoraFormatada(trab)}</td>
-          <td class="${saldo >= 0 ? 'saldo-pos' : 'saldo-neg'}">${minutosParaHoraFormatada(saldo)}</td>
-          <td>
-            <button class="btn-sec" style="padding:6px 10px;font-size:12px;" onclick="abrirModalAuditoria('${r.id}')">🕵️</button>
-            ${podeEditar ? `<button class="btn-blue" style="padding:6px 10px;font-size:12px;" onclick="abrirModalEdicaoPorId('${r.id}')">✏️</button>` : ''}
+          <td>${minutosDuracao(j.trabalhado)}</td>
+          <td class="${j.saldo >= 0 ? 'saldo-pos' : 'saldo-neg'}">${minutosParaHora(j.saldo)} ${r.justificativa ? `<br><span class="badge-feriado-tbl">${r.justificativa}</span>` : ''} ${alertasDist.length > 0 ? `<br><span class="badge-alerta-gps">⚠️ ${alertasDist.join(' | ')}</span>` : ''}</td>
+          <td style="display:flex; gap:5px; flex-wrap:wrap;">
+            ${podeEditar ? `<button class="btn-sec" style="padding: 6px 10px; font-size: 12px;" onclick="abrirModalEdicao('${r.id}')">✏️ Editar</button>` : ''}
+            ${temFoto ? `<button class="btn-blue" style="padding: 6px 10px; font-size: 12px;" onclick="abrirModalAuditoria('${r.id}')">📸 Foto/GPS</button>` : ''}
           </td>
         `;
         tbody.appendChild(tr);
       });
 
-      document.getElementById('admin-summary').innerHTML = `
-        <div class="summary-item">
-          <div style="font-size:12px;color:#6b7280;">Registros Exibidos</div>
-          <div style="font-size:24px;font-weight:bold;color:var(--primary);">${filtrados.length}</div>
-        </div>
-        <div class="summary-item">
-          <div style="font-size:12px;color:#6b7280;">Total Trabalhado</div>
-          <div style="font-size:24px;font-weight:bold;color:var(--green);">${minutosParaHoraFormatada(totalTrabalhadoMin)}</div>
-        </div>
-        <div class="summary-item">
-          <div style="font-size:12px;color:#6b7280;">Saldo Acumulado</div>
-          <div style="font-size:24px;font-weight:bold;" class="${totalSaldoMin >= 0 ? 'saldo-pos' : 'saldo-neg'}">${minutosParaHoraFormatada(totalSaldoMin)}</div>
-        </div>
-      `;
-
       renderizarCalendario();
     }
 
     function renderizarCalendario() {
-      const mes = parseInt(document.getElementById('cal-mes').value);
-      const ano = parseInt(document.getElementById('cal-ano').value);
-      const colabId = document.getElementById('cal-colaborador').value;
+      const mes = parseInt(document.getElementById('cal-mes').value, 10);
+      const ano = parseInt(document.getElementById('cal-ano').value, 10);
+      const userId = document.getElementById('cal-colaborador').value;
+      const filialFiltro = document.getElementById('filter-filial').value;
+      const podeEditar = podeEditarSistema();
+
+      document.getElementById('cal-titulo').innerText = `📅 Calendário de Frequência — ${NOMES_FILIAIS[filialFiltro] || 'Todas as Filiais'}`;
+
       const container = document.getElementById('calendar-container');
+      container.innerHTML = '';
+
+      const grid = document.createElement('div');
+      grid.className = 'calendar-grid';
+
+      const diasSemana = ['Dom', 'Seg', 'Ter', 'Qua', 'Qui', 'Sex', 'Sáb'];
+      diasSemana.forEach(d => {
+        const divName = document.createElement('div');
+        divName.className = 'calendar-day-name';
+        divName.innerText = d;
+        grid.appendChild(divName);
+      });
 
       const primeiroDia = new Date(ano, mes, 1).getDay();
       const totalDias = new Date(ano, mes + 1, 0).getDate();
 
-      const nomesDias = ['Dom', 'Seg', 'Ter', 'Qua', 'Qui', 'Sex', 'Sáb'];
-      let html = '<div class="calendar-grid">';
-      nomesDias.forEach(d => { html += `<div class="calendar-day-name">${d}</div>`; });
-
-      for (let i = 0; i < primeiroDia; i++) html += '<div class="calendar-day empty"></div>';
+      for (let i = 0; i < primeiroDia; i++) {
+        const empty = document.createElement('div');
+        empty.className = 'calendar-day empty';
+        grid.appendChild(empty);
+      }
 
       for (let dia = 1; dia <= totalDias; dia++) {
         const dataIso = `${ano}-${String(mes + 1).padStart(2, '0')}-${String(dia).padStart(2, '0')}`;
-        const feriado = obterFeriado(dataIso);
+        const dayDiv = document.createElement('div');
+        dayDiv.className = 'calendar-day';
 
-        const regsDia = registros.filter(r => {
-          if (r.data !== dataIso) return false;
-          if (colabId !== 'todos' && r.usuarioId !== colabId) return false;
-          if (ehDonoEmpresa()) {
-            const empObj = obterEmpresaDoRegistro(r);
-            const regCnpj = empObj ? empObj.cnpjLimpo : (r.empresaCnpj || '');
-            return regCnpj !== '' && regCnpj === usuarioLogado.empresaCnpj;
+        const numSpan = document.createElement('div');
+        numSpan.className = 'day-num';
+        numSpan.innerText = dia;
+        dayDiv.appendChild(numSpan);
+
+        const reg = registros.find(r => r.data === dataIso && (r.userId || r.usuarioId) === userId);
+        const nomeFeriado = obterFeriado(dataIso);
+        const dataObj = new Date(ano, mes, dia);
+        const dSemana = dataObj.getDay();
+
+        if (dSemana === 0 || nomeFeriado || (reg && reg.justificativa && reg.justificativa.toLowerCase().includes('feriado'))) {
+          dayDiv.classList.add('dia-vermelho');
+        }
+
+        if (reg) {
+          dayDiv.classList.add('tem-registro');
+          if (podeEditar) {
+            dayDiv.onclick = () => abrirModalEdicao(reg.id);
           }
-          return true;
-        });
 
-        const temReg = regsDia.length > 0;
-        const isVermelho = Boolean(feriado) || (temReg && regsDia.some(r => r.justificativa === 'Falta' || ehRegistroFeriado(r)));
+          const badge = document.createElement('div');
+          badge.className = 'cal-badge';
+          const j = calcularJornada(reg);
 
-        let badgesHtml = '';
-        if (feriado) badgesHtml += `<div class="cal-badge feriado">${feriado}</div>`;
-
-        regsDia.slice(0, 2).forEach(r => {
-          let cls = 'ok';
-          let txt = `${r.usuarioNome || r.usuarioId}: ${r.entrada || '--:--'}`;
-          if (r.justificativa === 'Falta') {
-            cls = 'falta';
-            txt = `${r.usuarioNome || r.usuarioId}: FALTA`;
-          } else if (ehRegistroFeriado(r)) {
-            cls = 'feriado';
-            txt = `${r.usuarioNome || r.usuarioId}: FERIADO`;
-          } else if (!r.saida) {
-            cls = 'pendente';
+          if (reg.justificativa && reg.justificativa.toLowerCase().includes('feriado')) {
+            badge.classList.add('feriado');
+            badge.innerText = `🎉 ${reg.justificativa}`;
+          } else if (reg.justificativa === 'Falta') {
+            badge.classList.add('falta');
+            badge.innerText = '❌ Falta';
+          } else if (j.trabalhado > 0) {
+            badge.classList.add('ok');
+            badge.innerText = `Trab: ${minutosDuracao(j.trabalhado)}`;
+          } else {
+            badge.classList.add('pendente');
+            badge.innerText = '⏳ Aberto';
           }
-          badgesHtml += `<div class="cal-badge ${cls}">${txt}</div>`;
-        });
+          dayDiv.appendChild(badge);
+        } else if (userId) {
+          if (podeEditar) {
+            dayDiv.onclick = () => abrirModalCriacao(dataIso, userId);
+          }
+          const badge = document.createElement('div');
+          badge.className = 'cal-badge folga';
+          badge.innerText = dSemana === 0 ? 'Domingo' : '+ Adicionar';
+          dayDiv.appendChild(badge);
+        }
 
-        const clickAttr = (temReg && podeEditarSistema())
-          ? `onclick="abrirModalEdicaoPorId('${regsDia[0].id}')"`
-          : '';
-
-        html += `
-          <div class="calendar-day ${isVermelho ? 'dia-vermelho' : ''} ${temReg ? 'tem-registro' : ''}" ${clickAttr}>
-            <div class="day-num">${dia}</div>
-            <div>${badgesHtml}</div>
-          </div>
-        `;
+        grid.appendChild(dayDiv);
       }
 
-      html += '</div>';
-      container.innerHTML = html;
+      container.appendChild(grid);
     }
 
-    function abrirModalEdicaoPorId(id) {
-      const reg = registros.find(r => r.id === id);
+    function abrirModalEdicao(regId) {
+      const reg = registros.find(r => r.id === regId);
       if (!reg) return;
       document.getElementById('edit-id').value = reg.id;
-      document.getElementById('edit-info').innerText = `Colaborador: ${reg.usuarioNome || reg.usuarioId}`;
-      document.getElementById('edit-data').value = reg.data || '';
+      document.getElementById('edit-data').value = reg.data;
       document.getElementById('edit-entrada').value = reg.entrada || '';
-      document.getElementById('edit-pausa').value = reg.pausa || '';
-      document.getElementById('edit-retorno').value = reg.retorno || '';
+      document.getElementById('edit-pausa').value = reg.pausa_inicio || '';
+      document.getElementById('edit-retorno').value = reg.pausa_retorno || '';
       document.getElementById('edit-saida').value = reg.saida || '';
       document.getElementById('edit-justificativa').value = reg.justificativa || '';
+      document.getElementById('edit-info').innerText = `Editando registro de: ${obterNomeExibicaoRegistro(reg)}`;
       document.getElementById('edit-modal').classList.remove('hidden');
     }
 
-    function fecharModal() { document.getElementById('edit-modal').classList.add('hidden'); }
+    function abrirModalCriacao(dataIso, userId) {
+      const user = Object.values(usuariosCadastrados).find(u => u.id === userId);
+      if (!user) return;
+      const docId = `${dataIso}_${userId}`;
+      document.getElementById('edit-id').value = docId;
+      document.getElementById('edit-data').value = dataIso;
+      document.getElementById('edit-entrada').value = '08:00';
+      document.getElementById('edit-pausa').value = '12:00';
+      document.getElementById('edit-retorno').value = '14:00';
+      document.getElementById('edit-saida').value = '18:00';
+      document.getElementById('edit-justificativa').value = 'Trabalho normal';
+      document.getElementById('edit-info').innerText = `Criando registro para: ${user.nome} em ${dataIso.split('-').reverse().join('/')}`;
+      document.getElementById('edit-modal').classList.remove('hidden');
+    }
+
+    function fecharModal() {
+      document.getElementById('edit-modal').classList.add('hidden');
+    }
+
+    async function salvarEdicaoFirebase() {
+      const id = document.getElementById('edit-id').value;
+      const data = document.getElementById('edit-data').value;
+      const entrada = document.getElementById('edit-entrada').value;
+      const pausa = document.getElementById('edit-pausa').value;
+      const retorno = document.getElementById('edit-retorno').value;
+      const saida = document.getElementById('edit-saida').value;
+      const justificativa = document.getElementById('edit-justificativa').value;
+
+      let reg = registros.find(r => r.id === id);
+      const userId = id.split('_')[1];
+      const user = Object.values(usuariosCadastrados).find(u => u.id === userId);
+
+      if (!reg) {
+        reg = {
+          id,
+          userId,
+          nome: user ? user.nome : 'Colaborador',
+          filial: user ? user.filial : 'paragominas',
+          empresaCnpj: user ? (user.empresaCnpj || '') : ''
+        };
+      }
+      reg.data = data;
+      reg.entrada = entrada;
+      reg.pausa_inicio = pausa;
+      reg.pausa_retorno = retorno;
+      reg.saida = saida;
+      reg.justificativa = justificativa;
+
+      await window.setDoc(window.doc(window.db, "registros_ponto", id), reg);
+
+      const idx = registros.findIndex(r => r.id === id);
+      if (idx >= 0) registros[idx] = reg;
+      else registros.push(reg);
+
+      alert('Registro atualizado com sucesso!');
+      fecharModal();
+      renderizarAdmin();
+    }
 
     function marcarComoFeriadoNoModal() {
       document.getElementById('edit-entrada').value = '';
@@ -1802,107 +2123,6 @@
       document.getElementById('edit-justificativa').value = 'Falta';
     }
 
-    async function salvarEdicaoFirebase() {
-      const id = document.getElementById('edit-id').value;
-      const reg = registros.find(r => r.id === id);
-      if (!reg) return;
-
-      reg.data = document.getElementById('edit-data').value;
-      reg.entrada = document.getElementById('edit-entrada').value;
-      reg.pausa = document.getElementById('edit-pausa').value;
-      reg.retorno = document.getElementById('edit-retorno').value;
-      reg.saida = document.getElementById('edit-saida').value;
-      reg.justificativa = document.getElementById('edit-justificativa').value;
-
-      await window.setDoc(window.doc(window.db, "registros_ponto", id), reg);
-      fecharModal();
-      renderizarAdmin();
-    }
-
-    function abrirModalAuditoria(id) {
-      const reg = registros.find(r => r.id === id);
-      if (!reg) return;
-      document.getElementById('auditoria-subtitulo').innerText = `${reg.usuarioNome || reg.usuarioId} - ${reg.data}`;
-      const lista = document.getElementById('auditoria-lista');
-      lista.innerHTML = '';
-
-      if (!Array.isArray(reg.auditoria) || reg.auditoria.length === 0) {
-        lista.innerHTML = '<p style="font-size:13px;color:#6b7280;">Nenhuma foto ou coordenada de GPS registrada neste dia.</p>';
-      } else {
-        reg.auditoria.forEach(item => {
-          const card = document.createElement('div');
-          card.className = 'auditoria-foto-card';
-          const gpsTxt = item.coords
-            ? `GPS: ${item.coords.lat.toFixed(6)}, ${item.coords.lng.toFixed(6)} (±${item.coords.accuracy}m)`
-            : 'GPS não capturado';
-          const geoTxt = item.avaliacaoGeo && item.avaliacaoGeo.alertaTexto ? `<br><b>${item.avaliacaoGeo.alertaTexto}</b>` : '';
-          card.innerHTML = `
-            <div><strong>${item.tipo}</strong> às <strong>${item.hora}</strong></div>
-            <div style="font-size:12px;color:#4b5563;">${gpsTxt}${geoTxt}</div>
-            ${item.fotoUrl ? `<img src="${item.fotoUrl}" alt="Selfie do ponto">` : '<div style="font-size:12px;color:#9ca3af;margin-top:6px;">Sem foto</div>'}
-          `;
-          lista.appendChild(card);
-        });
-      }
-
-      document.getElementById('auditoria-modal').classList.remove('hidden');
-    }
-
-    function fecharModalAuditoria() { document.getElementById('auditoria-modal').classList.add('hidden'); }
-
-    function abrirModalFeriadoGeral() {
-      document.getElementById('feriado-data').value = getHojeISO();
-      document.getElementById('feriado-nome').value = '';
-      document.getElementById('feriado-modal').classList.remove('hidden');
-    }
-
-    function fecharModalFeriado() { document.getElementById('feriado-modal').classList.add('hidden'); }
-
-    async function salvarFeriadoGeralFirebase() {
-      const dataFeriado = document.getElementById('feriado-data').value;
-      const filial = document.getElementById('feriado-filial').value;
-      const nome = document.getElementById('feriado-nome').value.trim() || 'Feriado';
-      if (!dataFeriado) return;
-
-      feriadosBrasil[dataFeriado] = nome;
-      const empresaAlvo = ehDonoEmpresa() ? usuarioLogado.empresaCnpj : 'todas';
-      const trabs = obterListaTrabalhadores(filial, empresaAlvo);
-
-      for (const u of trabs) {
-        const idDoc = `${u.id}_${dataFeriado}`;
-        const existente = registros.find(r => r.id === idDoc);
-        const reg = existente || {
-          id: idDoc,
-          usuarioId: u.id,
-          usuarioNome: u.nome,
-          filial: u.filial || 'paragominas',
-          empresaCnpj: u.empresaCnpj || '',
-          data: dataFeriado,
-          entrada: '',
-          pausa: '',
-          retorno: '',
-          saida: '',
-          auditoria: []
-        };
-        reg.justificativa = `Feriado - ${nome}`;
-        await window.setDoc(window.doc(window.db, "registros_ponto", idDoc), reg);
-        const idx = registros.findIndex(r => r.id === idDoc);
-        if (idx >= 0) registros[idx] = reg;
-        else registros.push(reg);
-      }
-
-      fecharModalFeriado();
-      renderizarAdmin();
-    }
-
-    async function removerFeriadoFirebase() {
-      const dataFeriado = document.getElementById('feriado-data').value;
-      if (!dataFeriado) return;
-      delete feriadosBrasil[dataFeriado];
-      renderizarCalendario();
-      fecharModalFeriado();
-    }
-
     function abrirModalNovoFuncionario() {
       document.getElementById('novo-func-nome').value = '';
       document.getElementById('novo-func-id').value = '';
@@ -1910,7 +2130,6 @@
       document.getElementById('novo-func-funcao').value = '';
       atualizarSelectsEmpresas();
 
-      // Se quem abriu foi o dono da empresa, oculta o seletor e trava no CNPJ dele
       const grupoEmp = document.getElementById('grupo-select-empresa-func');
       if (ehDonoEmpresa()) {
         grupoEmp.classList.add('hidden');
@@ -1922,81 +2141,150 @@
       document.getElementById('funcionario-modal').classList.remove('hidden');
     }
 
-    function fecharModalNovoFuncionario() { document.getElementById('funcionario-modal').classList.add('hidden'); }
+    function fecharModalNovoFuncionario() {
+      document.getElementById('funcionario-modal').classList.add('hidden');
+    }
 
     async function salvarNovoFuncionario() {
       const nome = document.getElementById('novo-func-nome').value.trim();
       const idAcesso = document.getElementById('novo-func-id').value.trim();
-      const senha = document.getElementById('novo-func-senha').value;
+      const senha = document.getElementById('novo-func-senha').value.trim();
       const empresaCnpj = ehDonoEmpresa()
         ? usuarioLogado.empresaCnpj
         : document.getElementById('novo-func-empresa').value;
       const filial = document.getElementById('novo-func-filial').value;
-      const funcao = document.getElementById('novo-func-funcao').value.trim() || 'Colaborador';
+      const funcao = document.getElementById('novo-func-funcao').value.trim();
 
       if (!nome || !idAcesso || !senha) {
-        alert("Preencha nome, ID de acesso e senha.");
-        return;
-      }
-      if (usuariosCadastrados[idAcesso]) {
-        alert(`O ID de acesso "${idAcesso}" já existe. Escolha outro número.`);
+        alert('Por favor, preencha Nome, ID e Senha.');
         return;
       }
 
-      const idInterno = `${nome.toLowerCase().replace(/[^a-z0-9]+/g, '_')}_${idAcesso}`;
-      const novoUsuario = {
-        id: idInterno,
-        idAcesso,
-        nome,
-        senha,
+      const novoUser = {
+        idAcesso: idAcesso,
+        id: idAcesso,
+        nome: nome,
+        senha: senha,
         perfil: 'colaborador',
-        empresaCnpj,
-        filial,
+        empresaCnpj: empresaCnpj,
+        filial: filial,
         filialNome: NOMES_FILIAIS[filial] || filial,
-        funcao
+        funcao: funcao || 'Colaborador'
       };
 
-      usuariosCadastrados[idAcesso] = novoUsuario;
-      try {
-        await window.setDoc(window.doc(window.db, "usuarios_zimo", idAcesso), novoUsuario);
-      } catch (e) {
-        console.warn("Erro ao salvar usuário no Firestore:", e);
-      }
+      await window.setDoc(window.doc(window.db, "usuarios_zimo", idAcesso), novoUser);
+      usuariosCadastrados[idAcesso] = novoUser;
 
+      alert('Funcionário cadastrado com sucesso!');
       fecharModalNovoFuncionario();
       atualizarFiltroColaboradores();
       renderizarAdmin();
-      alert(`Funcionário ${nome} cadastrado com ID ${idAcesso}!`);
     }
 
     function exportarCSV() {
-      const regsExportar = filtrarRegistrosVisiveis();
-      const linhas = [['Data', 'Colaborador', 'Empresa', 'CNPJ', 'Filial', 'Entrada', 'Inicio Pausa', 'Retorno Pausa', 'Saida', 'Trabalhado', 'Saldo', 'Justificativa']];
-      regsExportar.forEach(r => {
+      const empresaFiltro = ehDonoEmpresa() ? usuarioLogado.empresaCnpj : document.getElementById('filter-empresa').value;
+      const filialFiltro = document.getElementById('filter-filial').value;
+      const userFiltro = document.getElementById('filter-user').value;
+
+      let csv = 'Data;Colaborador;Empresa;CNPJ;Filial;Entrada;Pausa;Retorno;Saida;Trabalhado;Saldo;Justificativa;Link_GPS_Entrada;Status_Raio_Entrada\n';
+      registros.forEach(r => {
+        const rUserId = r.userId || r.usuarioId;
+        const u = Object.values(usuariosCadastrados).find(x => x.id === rUserId || x.idAcesso === rUserId);
         const empObj = obterEmpresaDoRegistro(r);
-        linhas.push([
-          r.data,
-          r.usuarioNome || r.usuarioId,
-          empObj ? empObj.razaoSocial : '',
-          empObj ? empObj.cnpjFormatado : '',
-          r.filial || '',
-          r.entrada || '',
-          r.pausa || '',
-          r.retorno || '',
-          r.saida || '',
-          minutosParaHoraFormatada(calcularMinutosTrabalhados(r)),
-          minutosParaHoraFormatada(calcularSaldoMinutos(r)),
-          r.justificativa || ''
-        ]);
+        const regCnpj = empObj ? empObj.cnpjLimpo : (r.empresaCnpj || '');
+
+        if (ehDonoEmpresa()) {
+          if (!regCnpj || regCnpj !== usuarioLogado.empresaCnpj) return;
+        } else if (empresaFiltro !== 'todas' && regCnpj !== empresaFiltro) {
+          return;
+        }
+        if (filialFiltro !== 'todas' && (r.filial || u?.filial) !== filialFiltro) return;
+        if (userFiltro !== 'todos' && rUserId !== userFiltro) return;
+
+        const j = calcularJornada(r);
+        const linkGps = r.auditoria?.entrada?.linkMapa || '';
+        const statusRaio = r.auditoria?.entrada?.alertaDistancia || '';
+        csv += `${r.data};${obterNomeExibicaoRegistro(r)};${empObj?.razaoSocial || ''};${empObj?.cnpjFormatado || ''};${u?.filial || r.filial || ''};${r.entrada || ''};${r.pausa_inicio || ''};${r.pausa_retorno || ''};${r.saida || ''};${j.trabalhado};${j.saldo};${r.justificativa || ''};${linkGps};${statusRaio}\n`;
       });
-      const csv = linhas.map(l => l.map(c => `"${String(c).replace(/"/g, '""')}"`).join(';')).join('\n');
-      const blob = new Blob([csv], { type: 'text/csv;charset=utf-8;' });
+
+      const blob = new Blob(["\ufeff" + csv], { type: 'text/csv;charset=utf-8;' });
       const url = URL.createObjectURL(blob);
       const a = document.createElement('a');
       a.href = url;
-      a.download = `zimo_ponto_${getHojeISO()}.csv`;
+      a.download = `relatorio_zimo_${getHojeISO()}.csv`;
       a.click();
-      URL.revokeObjectURL(url);
+    }
+
+    function fazerLoginPorId() {
+      const idDigitado = document.getElementById('login-id').value.trim();
+      const senhaDigitada = document.getElementById('login-senha').value.trim();
+      const user = usuariosCadastrados[idDigitado];
+
+      if (user && user.senha === senhaDigitada) {
+        usuarioLogado = user;
+        document.getElementById('login-screen').classList.add('hidden');
+        document.getElementById('app-screen').classList.remove('hidden');
+
+        const empObj = user.empresaCnpj ? empresasCadastradas[user.empresaCnpj] : null;
+        const empExtra = empObj ? ` | ${empObj.nomeFantasia || empObj.razaoSocial}` : '';
+        document.getElementById('user-greeting-text').innerText = `ZIMO — ${user.nome} (${user.perfil.toUpperCase()})${empExtra}`;
+
+        document.getElementById('today-date').innerText = getHojeISO().split('-').reverse().join('/');
+        document.getElementById('cal-mes').value = new Date().getMonth();
+        document.getElementById('cal-ano').value = new Date().getFullYear();
+
+        carregarTodosRegistros().then(() => {
+          if (user.perfil === 'admin' || user.perfil === 'visualizador' || user.perfil === 'dono_empresa') {
+            document.getElementById('admin-panel').classList.remove('hidden');
+
+            const isSuperAdmin = user.perfil === 'admin';
+            const isDono = user.perfil === 'dono_empresa';
+            const isVis = user.perfil === 'visualizador';
+
+            document.getElementById('btn-nova-empresa').classList.toggle('hidden', !isSuperAdmin);
+            document.getElementById('grupo-filtro-empresa').classList.toggle('hidden', isDono);
+            document.getElementById('btn-novo-funcionario').classList.toggle('hidden', isVis);
+            document.getElementById('btn-feriado-geral').classList.toggle('hidden', isVis);
+
+            document.getElementById('painel-adm-titulo').innerText = isDono && empObj
+              ? `ZIMO - Empresa: ${empObj.razaoSocial} (${empObj.cnpjFormatado})`
+              : 'ZIMO - Painel & Banco de Horas (Seg-Sex: 08h | Sáb: 04h | Feriados: 00h)';
+
+            atualizarSelectsEmpresas();
+            if (isDono && user.empresaCnpj) {
+              document.getElementById('filter-empresa').value = user.empresaCnpj;
+            }
+
+            if (user.perfil === 'visualizador') {
+              document.getElementById('colaborador-panel').classList.add('hidden');
+              document.getElementById('cal-aviso-edicao').classList.add('hidden');
+            } else {
+              document.getElementById('colaborador-panel').classList.remove('hidden');
+              document.getElementById('cal-aviso-edicao').classList.remove('hidden');
+              atualizarTelaUsuario();
+            }
+
+            atualizarFiltroColaboradores();
+            renderizarAdmin();
+          } else {
+            document.getElementById('admin-panel').classList.add('hidden');
+            document.getElementById('colaborador-panel').classList.remove('hidden');
+            atualizarTelaUsuario();
+          }
+        });
+      } else {
+        alert('ID ou senha incorretos! Verifique os dados digitados.');
+      }
+    }
+
+    function sair() {
+      usuarioLogado = null;
+      fecharModalCamera();
+      document.getElementById('app-screen').classList.add('hidden');
+      document.getElementById('login-screen').classList.remove('hidden');
+      document.getElementById('login-id').value = '';
+      document.getElementById('login-senha').value = '';
+      document.getElementById('login-nome-detectado').innerText = '';
     }
   </script>
 </body>
