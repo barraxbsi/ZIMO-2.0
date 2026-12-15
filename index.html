@@ -638,9 +638,13 @@
         </div>
         <div id="meu-resumo-hoje"></div>
 
-        <div style="margin-top: 30px;">
-          <h4>📋 Meu Histórico de Registros (Todos os Dias)</h4>
-          <div style="overflow-x: auto;">
+      <div id="meu-historico-bloco" style="margin-top: 30px;">
+          <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px;">
+            <h4 style="margin: 0;">📋 Meu Histórico de Registros (Todos os Dias)</h4>
+            <button type="button" id="btn-toggle-meu-historico" class="btn-sec" style="padding: 7px 12px; font-size: 12px;"
+              onclick="alternarMeuHistorico()">🙈 Ocultar Histórico</button>
+          </div>
+          <div id="meu-historico-conteudo" style="overflow-x: auto; margin-top: 10px;">
             <table>
               <thead>
                 <tr>
@@ -657,7 +661,6 @@
             </table>
           </div>
         </div>
-      </div>
 
       <!-- PAINEL ADMINISTRATIVO & GESTÃO (ADMIN / DONO EMPRESA / PATROA) -->
       <div id="admin-panel" class="card hidden">
